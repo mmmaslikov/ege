@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕГЭ Информатика — Задание 9. Работа с таблицами</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f5f5f7; --bg-card:#ffffff;
+  --text:#1d1d1f; --text-soft:#515154; --text-muted:#86868b;
+  --border:#d2d2d7; --border-soft:#e8e8ed;
+  --accent:#0071e3; --accent-hover:#0077ed; --accent-soft:#e8f4fd; --accent-deep:#0a5bb5;
+  --violet:#af52de; --violet-soft:#f7edfd; --violet-deep:#8b34b8;
+  --amber:#ff9500; --amber-soft:#fff8eb; --amber-deep:#a15c00;
+  --success:#34c759; --success-soft:#eafaf1; --success-deep:#1b7a3d;
+  --error:#ff3b30; --error-soft:#fff0ef;
+  --radius:16px; --radius-sm:12px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04);
+  --shadow:0 4px 12px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  color:var(--text);background:var(--bg-soft);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+body{
+  padding:16px;
+  background:
+    radial-gradient(900px 420px at 6% -80px, rgba(0,113,227,.08), transparent 62%),
+    radial-gradient(760px 380px at 94% -60px, rgba(175,82,222,.06), transparent 62%),
+    radial-gradient(720px 360px at 55% 112%, rgba(255,149,0,.05), transparent 62%),
+    var(--bg-soft);
+}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg-soft);border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),#6fa8f5);border-radius:8px;border:2px solid var(--bg-soft)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent-hover),var(--accent))}
+*{scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-soft)}
+.container{max-width:1000px;margin:0 auto}
+.header{background:var(--bg-card);border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:var(--shadow-sm);border:1px solid var(--border-soft)}
+.header-title{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;line-height:1.24}
+.header-sub{color:var(--text-soft);font-size:15px}
+.header-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:13px;color:var(--text-muted)}
+.header-meta span{display:flex;align-items:center;gap:6px}
+.tabs{position:sticky;top:10px;z-index:40;display:flex;gap:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:8px;border-radius:var(--radius);margin-bottom:20px;box-shadow:var(--shadow-sm);border:1px solid var(--border-soft);overflow-x:auto}
+.tab{flex:1;min-width:140px;padding:12px 16px;border:none;background:transparent;border-radius:var(--radius-sm);font-size:14px;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap}
+.tab:hover{background:var(--bg-soft);color:var(--text)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab.active{background:linear-gradient(135deg,var(--accent),#4d9bff);color:#fff;box-shadow:0 6px 16px rgba(0,113,227,.28)}
+.card{background:var(--bg-card);border-radius:var(--radius);padding:26px;margin-bottom:16px;box-shadow:var(--shadow-sm);border:1px solid var(--border-soft);animation:rise .4s ease both}
+.task{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card-title{font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600;margin:20px 0 10px;color:var(--text)}
+p{margin-bottom:12px;color:var(--text-soft)}
+p:last-child{margin-bottom:0}
+ul,ol{margin:10px 0 14px 24px;color:var(--text-soft)}
+li{margin-bottom:7px}
+strong{color:var(--text);font-weight:600}
+code{font-family:inherit;font-size:inherit;font-weight:700;color:var(--text);background:transparent;padding:0}
+.card p,.task-text,.solution p,.result-item-solution p,li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 18px;border-radius:10px;margin:16px 0;font-size:14px;color:var(--text);text-align:justify}
+.note-warn{background:var(--amber-soft);border-left-color:var(--amber)}
+.note-success{background:var(--success-soft);border-left-color:var(--success)}
+.note-info{background:var(--violet-soft);border-left-color:var(--violet)}
+.plate{display:block;width:fit-content;max-width:100%;margin:12px auto;padding:12px 26px;text-align:center;background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:12px;font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--text)}
+.plate.v{background:var(--violet-soft);border-color:var(--violet)}
+.plate.a{background:var(--amber-soft);border-color:var(--amber)}
+.steps{list-style:none;margin:12px 0 4px;padding:0}
+.steps li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;color:var(--text-soft)}
+.steps .num{flex-shrink:0;font-size:17px;line-height:1.5}
+.errs{list-style:none;margin:12px 0 4px;padding:0}
+.errs li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;color:var(--text-soft)}
+.errs .mark{flex-shrink:0}
+
+/* диапазоны и формулы */
+.rng{font-family:"Consolas","Monaco","Courier New",monospace;font-size:.94em;font-weight:700;color:var(--amber-deep);background:var(--amber-soft);border:1px solid #f3dcae;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.eq{display:block;width:fit-content;max-width:100%;overflow-x:auto;font-family:"Consolas","Monaco","Courier New",monospace;font-size:14px;font-weight:600;line-height:1.7;color:var(--text);background:linear-gradient(180deg,#fbfcff,#f6f9ff);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:9px 15px;margin:8px 0 12px;white-space:pre-wrap;text-align:left;hyphens:none}
+.eq .f-fn{color:var(--accent-deep);font-weight:700}
+.eq .f-rng{color:var(--amber-deep);background:var(--amber-soft);border-radius:4px;padding:0 3px}
+.eq .f-num{color:var(--violet-deep)}
+.eq .f-str{color:var(--success-deep)}
+.ref-table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0}
+.ref-table th,.ref-table td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.ref-table th{background:var(--bg-soft);font-weight:700;color:var(--text)}
+.ref-table td:first-child{font-family:"Consolas","Monaco",monospace;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+.ref-scroll{overflow-x:auto}
+
+/* код-окно */
+.code-window{background:#0d1117;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:var(--shadow);border:1px solid #1f242c}
+.code-window-header{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#161b22;border-bottom:1px solid #21262d}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dot.red{background:#ff5f57}.dot.yellow{background:#febc2e}.dot.green{background:#28c840}
+.code-filename{margin-left:8px;font-family:"Consolas","Monaco",monospace;font-size:13px;color:#8b949e}
+.code-lang{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6e7681}
+.copy-btn{border:1px solid #30363d;background:#0d1117;color:#8b949e;border-radius:8px;padding:4px 10px;font:600 11.5px inherit;font-family:inherit;cursor:pointer;transition:.15s}
+.copy-btn:hover{border-color:var(--accent);color:#c9d1d9}
+.copy-btn.done{border-color:#238636;color:#3fb950}
+.code-window-body{padding:16px 20px;overflow-x:auto;font-family:"Consolas","Monaco","Courier New",monospace;font-size:13.5px;line-height:1.75;color:#e6edf3;white-space:pre;margin:0;text-align:left;hyphens:none}
+.code-window-body::-webkit-scrollbar{height:9px}
+.code-window-body::-webkit-scrollbar-track{background:#161b22;border-radius:8px}
+.code-window-body::-webkit-scrollbar-thumb{background:#30363d;border-radius:8px;border:2px solid #161b22}
+.code-window-body::-webkit-scrollbar-thumb:hover{background:#484f58}
+.tok-kw{color:#ff7ab2;font-weight:600}
+.tok-fn{color:#79c0ff}
+.tok-str{color:#ffa657}
+.tok-num{color:#f2cc60}
+.tok-com{color:#8b949e;font-style:italic}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;min-height:44px;min-width:44px;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#4d9bff);color:#fff;box-shadow:0 6px 16px rgba(0,113,227,.25)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-secondary{background:var(--bg-soft);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border-soft)}
+.btn-block{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.file-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:600;color:var(--success-deep);background:var(--success-soft);border:1px solid #b7ebc9;text-decoration:none;transition:.15s;white-space:nowrap}
+.file-btn:hover{background:#d8f5e4;transform:translateY(-1px)}
+.task{background:var(--bg-card);border-radius:var(--radius);padding:22px;margin-bottom:16px;border:1px solid var(--border-soft);box-shadow:var(--shadow-sm)}
+.task-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.task-num{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:20px}
+.task-tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:20px;color:var(--violet-deep);background:var(--violet-soft);border:1px solid #e9cdf7}
+.task-header .file-btn{margin-left:auto}
+.task-text{color:var(--text);font-size:15px;margin-bottom:12px;line-height:1.65}
+.input-group{margin-top:14px}
+.input-label{display:block;font-size:13px;font-weight:500;color:var(--text-soft);margin-bottom:6px}
+.input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;background:var(--bg-card);color:var(--text);transition:border-color .15s,box-shadow .15s;min-height:44px}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input.correct{border-color:var(--success);background:var(--success-soft)}
+.input.wrong{border-color:var(--error);background:var(--error-soft)}
+.feedback{margin-top:10px;padding:10px 14px;border-radius:var(--radius-sm);font-size:14px;display:none}
+.feedback.show{display:block}
+.feedback.success{background:var(--success-soft);color:var(--success-deep);border:1px solid #b7ebc9}
+.feedback.error{background:var(--error-soft);color:#c41e14;border:1px solid #f5c6c2}
+.solution{margin-top:12px;padding:16px 18px;background:var(--bg-soft);border-radius:var(--radius-sm);border-left:3px solid var(--accent);font-size:14px;line-height:1.7;display:none}
+.solution.show{display:block}
+.solution-title{font-weight:600;margin-bottom:8px;color:var(--text)}
+.solution p{margin-bottom:10px}
+.solution .eq,.solution .code-window{margin:12px 0}
+.sol-sub{margin:16px 0 8px;font-weight:700;color:var(--text);font-size:14.5px}
+.solution-link{display:inline-block;margin-top:12px;font-size:12px;color:var(--text-muted);text-decoration:none}
+.solution-link:hover{color:var(--accent);text-decoration:underline}
+.results-panel{background:var(--bg-card);border-radius:var(--radius);padding:24px;margin-top:20px;border:1px solid var(--border-soft);box-shadow:var(--shadow);display:none}
+.results-panel.show{display:block}
+.results-score{text-align:center;padding:22px;background:linear-gradient(135deg,var(--accent-soft),var(--violet-soft));border-radius:var(--radius-sm);margin-bottom:16px}
+.results-score-num{font-size:52px;font-weight:700;color:var(--accent);line-height:1}
+.results-score-label{font-size:14px;color:var(--text-soft);margin-top:6px}
+.progress-bar{height:7px;background:var(--border-soft);border-radius:4px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--violet));transition:width .35s}
+.result-item{padding:14px 16px;border-radius:var(--radius-sm);margin-bottom:8px;border:1px solid var(--border);font-size:14px}
+.result-item.correct{background:var(--success-soft);border-color:#b7ebc9}
+.result-item.wrong{background:var(--error-soft);border-color:#f5c6c2}
+.result-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.result-item-num{font-weight:600;color:var(--text)}
+.result-item-status{font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px}
+.result-item-status.correct{background:var(--success);color:#fff}
+.result-item-status.wrong{background:var(--error);color:#fff}
+.result-item-answers{font-size:13px;color:var(--text-soft)}
+.result-item-solution{margin-top:10px;font-size:13px;color:var(--text-soft);line-height:1.7}
+.result-item-solution p{margin-bottom:8px}
+.result-item-solution .eq{font-size:12px}
+.result-item-solution .code-window-body{font-size:12px;padding:12px 14px}
+.footer{text-align:center;padding:20px;font-size:13px;color:var(--text-muted);margin-top:20px}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.section-title{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.section-desc{font-size:14px;color:var(--text-muted)}
+.counter-chip{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid #cfe4fa;padding:6px 14px;border-radius:20px;white-space:nowrap}
+@media(max-width:640px){
+  body{padding:10px}
+  .header{padding:20px}
+  .header-title{font-size:22px}
+  .card{padding:18px}
+  .task{padding:16px}
+  .tab{min-width:112px;padding:10px 12px;font-size:13px}
+  .eq{font-size:12px;padding:8px 11px}
+  .plate{font-size:13px;padding:10px 16px}
+  .code-window-body{font-size:12px;padding:12px 14px}
+  .results-panel{padding:16px}
+  .results-score-num{font-size:40px}
+  .task-header .file-btn{margin-left:0}
+  .ref-table{font-size:12.5px}
+  .ref-table th,.ref-table td{padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1 class="header-title">Задание 9. Работа с таблицами</h1>
+    <p class="header-sub">Подготовка к ЕГЭ по информатике · 11 класс</p>
+    <div class="header-meta">
+      <span>👨‍🏫 Учитель: Масликов М.М.</span>
+      <span>⏱ Время: 2 урока (80 мин)</span>
+      <span>📚 20 заданий + 2 разбора</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="theory" role="tab" aria-selected="true">📖 Теория</button>
+    <button class="tab" data-tab="practice1" role="tab" aria-selected="false">⚡ Практика 1</button>
+    <button class="tab" data-tab="practice2" role="tab" aria-selected="false">📝 Практика 2</button>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <p>Практические задания оформлены по материалам <a href="https://inf-ege.sdamgia.ru" target="_blank" rel="noopener">Решу ЕГЭ (Сдам ГИА)</a></p>
+    <p style="margin-top:6px">© 2026 · Учебный материал для подготовки к ЕГЭ</p>
+  </footer>
+</div>
+
+<script>
+/* ================= ссылки на файлы таблиц =================
+   Прямые адреса get_file в экспортированном варианте не публикуются,
+   поэтому кнопка ведёт на страницу задания, где файл «Задание 9» скачивается.
+   Чтобы поставить прямую ссылку — впишите её в FILE_LINKS по номеру задания. */
+const FILE_LINKS = {};
+const fileUrl = num => FILE_LINKS[num] || ('https://inf-ege.sdamgia.ru/problem?id=' + num);
+
+/* ================= хелперы блоков ================= */
+const P=v=>({t:'p',v});
+const EQ=v=>({t:'eq',v});
+const SUB=v=>({t:'sub',v});
+const NOTE=(v,k)=>({t:'note',v,k:k||''});
+const PLATE=(v,k)=>({t:'plate',v,k:k||''});
+const STEPS=v=>({t:'steps',v});
+const ERRS=v=>({t:'errs',v});
+const PY=(file,v)=>({t:'code',lang:'py',file,v});
+const PAS=v=>({t:'code',lang:'pas',file:'reshenie.pas',v});
+const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+const $=s=>document.querySelector(s);
+
+/* ================= подсветка ================= */
+const XL_FN=new Set(['СЧЁТЕСЛИ','СЧЁТЕСЛИМН','СУММЕСЛИ','СУММЕСЛИМН','ЕСЛИ','И','ИЛИ','НЕ','СУММ','СРЗНАЧ','МАКС','МИН','НАИМЕНЬШИЙ','НАИБОЛЬШИЙ','СУММКВ','ОСТАТ','СТРОКА','СЧЁТ','ПРОМЕЖУТОЧНЫЕ.ИТОГИ','ЦЕЛОЕ','ABS']);
+function highlightFormula(src){
+  const s=esc(src);
+  const re=/("[^"]*")|(\$?[A-Z]{1,2}\$?\d+(?::\$?[A-Z]{1,2}\$?\d+)?|\$?[A-Z]{1,2}:\$?[A-Z]{1,2})|([А-ЯЁ][А-ЯЁ.]*)|(\d+(?:[.,]\d+)?)/g;
+  let out='',last=0,m;
+  while((m=re.exec(s))!==null){
+    out+=s.slice(last,m.index);
+    if(m[1]) out+='<span class="f-str">'+m[1]+'</span>';
+    else if(m[2]) out+='<span class="f-rng">'+m[2]+'</span>';
+    else if(m[3]) out+=XL_FN.has(m[3])?'<span class="f-fn">'+m[3]+'</span>':m[3];
+    else if(m[4]) out+='<span class="f-num">'+m[4]+'</span>';
+    last=m.index+m[0].length;
+  }
+  return out+s.slice(last);
+}
+const RANGE_RE=/(\$?[A-Z]{1,2}\d+(?::\$?[A-Z]{1,2}\d+)?|\$?[A-Z]{1,2}:\$?[A-Z]{1,2})/g;
+function markRanges(html){
+  return html.split(/(<[^>]+>)/g).map(part=>{
+    if(part.startsWith('<')) return part;
+    return part.replace(RANGE_RE,'<span class="rng">$1</span>');
+  }).join('');
+}
+const PY_KW=new Set(['if','elif','else','while','for','in','and','or','not','def','return','break','continue','import','from','as','True','False','None','lambda','global','with','yield','pass','del','try','except','class','is','any','all']);
+const PY_FN=new Set(['print','input','int','str','float','range','len','abs','max','min','sum','sorted','set','list','dict','tuple','enumerate','filter','map','open','readlines','splitlines','split','join','count','append','sort','get','items','keys','values','Counter','lru_cache','cache','product','permutations','combinations']);
+const PAS_KW=new Set(['uses','begin','end','var','foreach','do','if','then','else','result','function','procedure','loop','to','downto','mod','div','and','or','not','integer','double','string','boolean','array','of','exit','const']);
+const PAS_FN=new Set(['println','print','readxlsxasints','readalllines','select','count','any','combinations','order','tointegers','replace','where','sum','numerate','cartesian','cartesianpower','first','item1','item2','findindex','toarray','sorted','jointostring','contains','countof','remove','minmax','windowed','digits','tobase','dec','cache','xlsx']);
+function highlightCode(code,lang){
+  const s=esc(code);
+  const re=lang==='pas'
+    ? /(\/\/[^\n]*|\{[^}]*\})|("(?:[^"\n]|"")*"|'(?:[^'\n]|'')*')|(\d+(?:\.\d+)?)|([A-Za-z_А-Яа-яЁё][A-Za-z_0-9А-Яа-яЁё]*)/g
+    : /(#[^\n]*)|("(?:[^"\n]|\\")*"|'(?:[^'\n]|\\')*')|(\d+(?:\.\d+)?)|([A-Za-z_А-Яа-яЁё][A-Za-z_0-9А-Яа-яЁё]*)/g;
+  const kw=lang==='pas'?PAS_KW:PY_KW, fn=lang==='pas'?PAS_FN:PY_FN;
+  let out='',last=0,m;
+  while((m=re.exec(s))!==null){
+    out+=s.slice(last,m.index);
+    if(m[1]) out+='<span class="tok-com">'+m[1]+'</span>';
+    else if(m[2]) out+='<span class="tok-str">'+m[2]+'</span>';
+    else if(m[3]) out+='<span class="tok-num">'+m[3]+'</span>';
+    else if(m[4]){
+      const w=m[4],key=lang==='pas'?w.toLowerCase():w;
+      if(kw.has(key)) out+='<span class="tok-kw">'+w+'</span>';
+      else if(fn.has(key)) out+='<span class="tok-fn">'+w+'</span>';
+      else out+=w;
+    }
+    last=m.index+m[0].length;
+  }
+  return out+s.slice(last);
+}
+function makeCodeWindow(code,lang,filename){
+  const wrap=document.createElement('div');wrap.className='code-window';
+  const head=document.createElement('div');head.className='code-window-header';
+  head.innerHTML='<span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-filename"></span><span class="code-lang"></span>';
+  head.querySelector('.code-filename').textContent=filename;
+  head.querySelector('.code-lang').textContent=lang==='pas'?'PascalABC.NET':'Python';
+  const copy=document.createElement('button');
+  copy.type='button';copy.className='copy-btn';copy.textContent='Копировать';
+  copy.addEventListener('click',()=>{
+    const done=()=>{copy.textContent='Скопировано ✓';copy.classList.add('done');setTimeout(()=>{copy.textContent='Копировать';copy.classList.remove('done');},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallback());}
+    else fallback();
+    function fallback(){
+      const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+  head.appendChild(copy);
+  const pre=document.createElement('pre');pre.className='code-window-body';pre.innerHTML=highlightCode(code,lang);
+  wrap.appendChild(head);wrap.appendChild(pre);
+  return wrap;
+}
+function renderBlocks(container,blocks){
+  blocks.forEach(b=>{
+    if(b.t==='p'){const p=document.createElement('p');p.innerHTML=markRanges(b.v.replace(/\n/g,'<br>'));container.appendChild(p);}
+    else if(b.t==='eq'){const d=document.createElement('div');d.className='eq';d.innerHTML=highlightFormula(b.v);container.appendChild(d);}
+    else if(b.t==='sub'){const d=document.createElement('div');d.className='sol-sub';d.textContent=b.v;container.appendChild(d);}
+    else if(b.t==='note'){const d=document.createElement('div');d.className='note'+(b.k?' note-'+b.k:'');d.innerHTML=markRanges(b.v);container.appendChild(d);}
+    else if(b.t==='plate'){const d=document.createElement('div');d.className='plate'+(b.k?' '+b.k:'');d.textContent=b.v;container.appendChild(d);}
+    else if(b.t==='steps'){
+      const ul=document.createElement('ul');ul.className='steps';
+      const nums=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+      b.v.forEach((txt,i)=>{const li=document.createElement('li');
+        const n=document.createElement('span');n.className='num';n.textContent=nums[i]||'▪️';
+        const s=document.createElement('span');s.innerHTML=markRanges(txt);
+        li.appendChild(n);li.appendChild(s);ul.appendChild(li);});
+      container.appendChild(ul);
+    }
+    else if(b.t==='errs'){
+      const ul=document.createElement('ul');ul.className='errs';
+      b.v.forEach(txt=>{const li=document.createElement('li');
+        const m=document.createElement('span');m.className='mark';m.textContent='❌';
+        const s=document.createElement('span');s.innerHTML=markRanges(txt);
+        li.appendChild(m);li.appendChild(s);ul.appendChild(li);});
+      container.appendChild(ul);
+    }
+    else if(b.t==='table'){
+      const wrap=document.createElement('div');wrap.className='ref-scroll';
+      const t=document.createElement('table');t.className='ref-table';
+      const hr=document.createElement('tr');b.head.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
+      t.appendChild(hr);
+      b.rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((c,i)=>{const td=document.createElement('td');td.innerHTML=i===0?esc(c):markRanges(c);tr.appendChild(td);});t.appendChild(tr);});
+      wrap.appendChild(t);container.appendChild(wrap);
+    }
+    else if(b.t==='code'){container.appendChild(makeCodeWindow(b.v,b.lang,b.file));}
+  });
+}
+function makeOriginalLink(num){
+  const a=document.createElement('a');a.className='solution-link';a.target='_blank';a.rel='noopener';
+  a.href='https://inf-ege.sdamgia.ru/problem?id='+num;a.textContent='Оригинал задания ↗';return a;
+}
+function makeFileBtn(num,label){
+  const a=document.createElement('a');a.className='file-btn';a.target='_blank';a.rel='noopener';
+  a.href=fileUrl(num);a.title='Файл электронной таблицы к заданию №'+num;
+  a.innerHTML='📊 '+(label||'Задание 9 — файл таблицы');return a;
+}
+
+/* ================= ТЕОРИЯ: два разобранных задания ================= */
+const THEORY_TASKS=[
+{ num:73835, tag:'Повторы · столбцы · средние', answer:'4175',
+  condition:[
+    P('В каждой строке электронной таблицы записаны шесть натуральных чисел.'),
+    P('Назовём ячейку таблицы <strong>интересной</strong>, если для числа в ней одновременно выполнены все следующие условия:\n— это число не встречается в других ячейках той же строки;\n— это число встречается не менее 330 раз в других ячейках того же столбца;\n— это число больше среднего арифметического всех чисел строки, в которой оно находится (с учётом самого числа).'),
+    P('Определите, сколько в таблице строк, содержащих ровно одну интересную ячейку.')
+  ],
+  solution:[
+    P('Сначала проверим первое условие. Для этого в ячейку G1 введем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A1:$F1;A1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона G1:L30000.'),
+    P('Проверим второе условие. Для этого в ячейку M1 введем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(A:A;A1)>=331;1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона M1:R30000.'),
+    P('Проверим третье условие. Для этого в ячейку S1 введем формулу, чтобы посчитать среднее арифметическое всех чисел строки:'),
+    EQ('=СРЗНАЧ(A1:F1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона S2:S30000.'),
+    P('В ячейку T1 введем формулу:'),
+    EQ('=ЕСЛИ(A1>$S1;1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона T1:Y30000.'),
+    P('Определим уникальные ячейки. Для этого вв ячейку Z1 введем формулу:'),
+    EQ('=ЕСЛИ(И(G1=1;M1=1;T1=1);1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона Z1:AE30000.'),
+    P('В ячейке AF посчитаем количество уникальных ячеек в строке. Для этого в ячейку AF1 введем формулу:'),
+    EQ('=СУММ(Z1:AE1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона AF1:AF30000.'),
+    P('Проверим, удовлетворяет ли строка требованиям задачи.'),
+    P('Для этого в ячейку AG1 введем формулу:'),
+    EQ('=ЕСЛИ(AF1=1;1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона AG1:AG30000.'),
+    P('Окончательно воспользовавшись формулой:'),
+    EQ('=СУММ(AG:AG)'),
+    P('получим ответ — 4175.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie.py',
+`# Необходимо предварительно сохранить данные из таблицы LibreOffice Calc
+# в файл .csv с разделителем ';'
+a = [list(map(int, s.split(';'))) for s in open('9.csv')]
+словари = [{} for i in range(6)]
+# словари - это список из шести словарей. Элемент словари[i] содержит сведения,
+# сколько раз каждое число появляется на i-м месте в строках чисел.
+# Список словарей ускоряет работу.
+for числа in a:  # заполнение словарей
+    for i in range(6):
+        словари[i][числа[i]] = словари[i].get(числа[i], 0) + 1
+ответ = 0
+for числа in a:  # подсчёт числа строк согласно условию
+    интересных = 0
+    for i in range(6):  # сколько интересных ячеек из шести
+        условие1 = числа.count(числа[i]) == 1
+        условие2 = словари[i][числа[i]] >= 331  # 1 раз в текущей строке и >= 330 в остальных
+        условие3 = числа[i] > sum(числа)/len(числа)
+        if условие1 and условие2 and условие3:
+            интересных += 1
+    if интересных == 1:
+        ответ += 1
+print(ответ)`)
+  ]},
+{ num:61389, tag:'Повторы · мин/макс · средние', answer:'6724',
+  condition:[
+    P('В каждой строке электронной таблицы записаны шесть натуральных чисел.'),
+    P('Определите количество строк таблицы, содержащих числа, для которых одновременно выполнены все следующие условия:\n— все числа в строке различны;\n— среднее арифметическое наибольшего и наименьшего чисел в строке меньше среднего арифметического всех остальных чисел.'),
+    P('В ответе запишите число — количество строк, удовлетворяющих заданным условиям.')
+  ],
+  solution:[
+    P('Для начала найдем, сколько раз числа повторяются в строке. Для этого в ячейку введем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A1:$F1;A1)'),
+    P('и скопируем ее на диапазон G1:L16000.'),
+    P('Теперь найдем, сколько раз число встречается в таблице, в ячейку M1 впишем формулу:'),
+    EQ('=СУММ(G1:L1)'),
+    P('и скопируем формулу до ячейки M16000.'),
+    P('В ячейке N1 среднее арифметическое наибольшего и наименьшего чисел в строке, для этого введем формулу:'),
+    EQ('=(МАКС(A1:F1)+МИН(A1:F1))/2'),
+    P('и скопируем формулу до ячейки N16000.'),
+    P('В ячейке O1 найдем среднее арифметическое всех остальных чисел, для этого введем формулу:'),
+    EQ('=(СУММ(A1:F1)-МАКС(A1:F1)-МИН(A1:F1))/4'),
+    P('и скопируем формулу до ячейки O16000. Заметим, что если максимальное число или минимальное число в строке повторяются, то такая строка нам не подойдет по первому пункту задачи.'),
+    P('В столбце P посчитаем строки, удовлетворяющие второму условию задачи, для этого введем формулу:'),
+    EQ('=ЕСЛИ(N1<O1;1;0)'),
+    P('и скопируем формулу до ячейки P16000.'),
+    P('В столбце Q будем писать 1, если строка удовлетворяет всем условиям задачи, и 0 — в остальных случаях, для этого в ячейку Q1 введем формулу:'),
+    EQ('=ЕСЛИ(И(M1=6;P1=1);1;0)'),
+    P('и скопируем ее до ячейки Q16000.'),
+    P('Окончательно находим количество искомых строк. Для этого в ячейку S1 записываем следующее:'),
+    EQ('=СУММ(Q1:Q16000)'),
+    P('и получаем ответ — 6724.'),
+    SUB('Приведём решение Николая Аксенова на языке Python.'),
+    PY('reshenie.py',
+`with open('9.txt', 'r') as file:
+    count = 0
+    for line in file:
+        n = list(map(int, line.split()))
+        n.sort()
+        if (n[0] + n[5])/2 < (sum(n) - n[0] - n[5])/4 and len(n) == len(set(n)):
+            count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Необходимо преобразовать .xls файл в текстовый с разделителями табуляции.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`a = [list(map(int, s.split(';'))) for s in open('09.csv')]
+b = [x for x in a if len(x) == len(set(x)) and 3*(max(x) + min(x)) < sum(x)]
+print(len(b))`),
+    NOTE('<strong>Примечание.</strong> Необходимо преобразовать .xls файл в текстовый с разделителями табуляции.'),
+    SUB('Приведём решение Бориса Савельева на языке Python.'),
+    PY('reshenie_3.py',
+`f = open('9.txt')
+k = 0
+for i in f:
+    a = list(map(int, i.split()))
+    if len(set(a)) == len(a) and (max(a) + min(a))/2 < (sum(a) - min(a) - max(a))/4:
+        k += 1
+print(k)`),
+    NOTE('<strong>Примечание.</strong> Необходимо преобразовать .xls файл в текстовый.')
+  ]}
+];
+
+/* ================= ПРАКТИКА: 20 заданий ================= */
+const TASKS=[
+{ id:1, num:57416, tag:'Повторы · мин/макс', answer:'607',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке пять натуральных чисел. Определите количество строк таблицы, содержащих числа, для которых выполнены оба условия:\n— в строке все числа различны;\n— удвоенная сумма максимального и минимального чисел строки не больше суммы оставшихся трёх её чисел.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Сначала будем проверять, сколько раз в строке встречается число. Для этого в ячейку F1 запишем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A1:$E1;A1)'),
+    P('и скопируем её во все ячейки диапазона F1:J16000.'),
+    P('В ячейке К1 запишем формулу <strong>=СУММ(F1:J1)</strong>. Если число в ячейке равно 5, то в ряду все числа встречаются один раз. Скопируем формулу во все ячейки диапазона К1:К16000.'),
+    P('В ячейке L1 посчитаем удвоенную сумму максимального и минимального значений. Для этого в ячейку L1 запишем формулу:'),
+    EQ('=ЕСЛИ(K1=5;2*(МАКС(A1:E1)+МИН(A1:E1));0)'),
+    P('и скопируем её во все ячейки диапазона L1:L16000.'),
+    P('В ячейке M1 посчитаем сумму оставшихся чисел. Для этого в ячейку M1 запишем формулу:'),
+    EQ('=ЕСЛИ(K1=5;(СУММ(A1:E1)-МАКС(A1:E1)-МИН(A1:E1));0)'),
+    P('и скопируем её во все ячейки диапазона M1:M16000.'),
+    P('В ячейке N1 будем выписывать 1, если ряд подходит под условие задачи, и 0, если не подходит. Для этого в ячейку N1 запишем формулу:'),
+    EQ('=ЕСЛИ(K1=5;ЕСЛИ(L1<=M1;1;0);0)'),
+    P('и скопируем её во все ячейки диапазона N1:N16000. Окончательно с помощью формулы <strong>=СУММ(N1:N16000)</strong> получим ответ — 607.'),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie.py',
+`f = open('1_9.txt')
+count = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    m.sort()
+    if len(set(m)) == 5 and 2*(m[0] + m[-1]) <= sum(m) - (m[0] + m[-1]):
+        count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`k = 0
+for s in open('9_1.csv'):
+    a = list(map(int, s.split(';')))
+    if len(a) == len(set(a)) and 3*(min(a) + max(a)) <= sum(a):
+        k += 1
+print(k)`)
+  ]},
+{ id:2, num:47213, tag:'Повторы · средние', answer:'2241',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел.'),
+             P('Определите количество строк таблицы, содержащих числа, для которых выполнены оба условия:\n— в строке только одно число повторяется ровно два раза, остальные числа различны;\n— среднее арифметическое неповторяющихся чисел строки не больше суммы повторяющихся чисел.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Сохраним файл в формате «.txt» и решим задачу с помощью языка Python:'),
+    PY('reshenie.py',
+`count = 0
+f = open('9.txt')
+for s in f:
+    arr = list(map(int, s.split()))
+    rep = sum(arr) - sum(set(arr))
+    mean_unrep = sum(set(arr) - {rep}) / 4
+    if len(set(arr)) == 5 and mean_unrep <= 2 * rep:
+        count += 1
+print(count)`),
+    SUB('Приведем другое решение от Мокрушина Николая.'),
+    P('В ячейку G1 помещаем формулу <strong>=СЧЁТЕСЛИ($A1:$F1;A1)</strong> и копируем её на диапазон G1:L6400. Данная формула выдаст в ячейках количество раз, которое встречается в строке каждое число.'),
+    P('В ячейку M1 запишем формулу <strong>=СУММ(G1:L1)-7</strong> и скопируем ее на диапазон M1:M6400. Если значение в ячейке равно 1, то в строке есть повторяющиеся числа, причем только одно число повторяется ровно два раза, остальные числа различны.'),
+    P('В ячейку N1 запишем формулу <strong>=ЕСЛИ(G1=2;A1;0)</strong> и скопируем её на диапазон N1:S6400. В данных ячейках выведутся повторяющиеся числа в строках, удовлетворяющих условию задачи.'),
+    P('В ячейку T1 запишем формулу <strong>=ЕСЛИ(M1=1;СУММ(A1:F1);0)</strong> и скопируем её на диапазон T1:T6400. Данная формула считает сумму всех ячеек в строках, удовлетворяющих условию задачи.'),
+    P('В ячейку U1 запишем формулу <strong>=СУММ(N1:S1)</strong> и скопируем её на диапазон U1:U6400. Данная формула считает сумму всех повторяющихся чисел в строках, удовлетворяющих условию задачи.'),
+    P('В ячейку V1 запишем формулу <strong>=(T1-U1)/4</strong> и скопируем её на диапазон V1:V6400. Данная формула считает среднее арифметическое не повторяющихся чисел в строках, удовлетворяющих условию задачи.'),
+    P('В ячейку W1 запишем формулу <strong>=ЕСЛИ(И(V1&lt;=U1;M1=1);1;0)</strong> и скопируем её на диапазон W1:W6400. Данная формула выведет значение 1, если строка удовлетворяет всем условиям задачи.'),
+    P('В ячейке X1 посчитаем все строки, удовлетворяющие условиям задачи, с помощью формулы <strong>=СУММ(W1:W6400)</strong> и получим ответ — 2241.'),
+    NOTE('<strong>Примечание.</strong> В файле приведенного задания ФИПИ используются нули, что противоречит определению натуральные числа. Данная опечатка не влияет на ответ.'),
+    SUB('Приведём решение Файзуллина Владимира (Пермь) на языке Python.'),
+    PY('reshenie_2.py',
+`def kp(x):
+    pk = []
+    for i in range(len(x)):
+        pk += [x.count(x[i])]
+    return pk
+
+k = 0
+for a in open('9.txt'):
+    s1 = 0
+    s2 = 0
+    x = list(map(int, a.split()))
+    kel = kp(x)
+    id = sum([1, 1, 1, 1, 2, 2])
+    if sum(kel) == id:
+        for i in range(len(x)):
+            if kel[i] == 2:
+                s1 += x[i]
+            if kel[i] == 1:
+                s2 += x[i]
+        if s2/4 <= s1:
+            k += 1
+print(k)`),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie_3.py',
+`f = open('9.txt')
+k = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    if len(set(m)) == 5:
+        mp = [x for x in m if m.count(x) == 2]
+        mn = [x for x in m if m.count(x) == 1]
+        if sum(mn) / 4 <= sum(mp):
+            k += 1
+print(k)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Артёма Гридина на языке Python.'),
+    PY('reshenie_4.py',
+`print([True if len(set(y)) == 5 and any([
+    y.count(y[0]) == 2 and y[0]*2 >= sum([n for n in set(y) if n != y[0]])/4,
+    y.count(y[1]) == 2 and y[1]*2 >= sum([n for n in set(y) if n != y[1]])/4,
+    y.count(y[2]) == 2 and y[2]*2 >= sum([n for n in set(y) if n != y[2]])/4,
+    y.count(y[3]) == 2 and y[3]*2 >= sum([n for n in set(y) if n != y[3]])/4,
+    y.count(y[4]) == 2 and y[4]*2 >= sum([n for n in set(y) if n != y[4]])/4,
+    y.count(y[5]) == 2 and y[5]*2 >= sum([n for n in set(y) if n != y[5]])/4,
+]) else False for y in tuple(map(lambda x: sorted(tuple(map(int, x.split(';')))),
+open('9.csv').read().splitlines()))].count(True))`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате csv.')
+  ]},
+{ id:3, num:40984, tag:'Геометрия · площади граней', answer:'1878',
+  condition:[P('В каждой строке электронной таблицы записаны три натуральных числа, задающих длины трёх взаимно перпендикулярных рёбер прямоугольного параллелепипеда. Определите, сколько в таблице троек, для которых у заданного ими параллелепипеда для любых трёх граней с общей вершиной сумма площадей двух из них больше площади третьей.')],
+  solution:[
+    P('Для нахождения количества параллелепипедов, удовлетворяющих условию, необходимо найти площадь наибольшей грани и сумма площадей двух других граней. То есть для каждой тройки чисел необходимо найти произведение двух наибольших чисел, а также сумму произведений наибольшего и наименьшего чисел и среднего по величине и наименьшего чисел. В ячейку D1 запишем формулу:'),
+    EQ('=МАКС(A1:C1)*(СУММ(A1:C1)-МАКС(A1:C1)-МИН(A1:C1))'),
+    P('и скопируем её во все ячейки диапазона D2:D5000. Таким образом, для каждой тройки чисел найдём произведение двух наибольших чисел. В ячейку E1 запишем формулу:'),
+    EQ('=МАКС(A1:C1)*МИН(A1:C1)+(СУММ(A1:C1)-МАКС(A1:C1)-МИН(A1:C1))*МИН(A1:C1)'),
+    P('и скопируем её во все ячейки диапазона E2:E5000. Таким образом, для каждой тройки чисел найдём сумму произведений наибольшего и наименьшего чисел и среднего по величине и наименьшего чисел. Теперь в ячейке F1 запишем формулу <strong>=ЕСЛИ(D1&lt;E1;1;0)</strong> и скопируем её во все ячейки диапазона F2:F5000. Окончательно с помощью формулы <strong>=СУММ(F1:F5000)</strong> получим ответ — 1878.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie.py',
+`cnt = 0
+f = open('9.csv')
+for s in f:
+    a = list(map(int, s.split(';')))
+    a.sort()
+    if a[0]*a[2] + a[0]*a[1] > a[1]*a[2]:
+        cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.')
+  ]},
+{ id:4, num:46967, tag:'Геометрия · треугольник', answer:'3094',
+  condition:[P('В каждой строке электронной таблицы записаны четыре натуральных числа. Определите, сколько в таблице таких четвёрок, из которых можно выбрать три числа, которые не могут быть сторонами никакого треугольника, в том числе вырожденного (вырожденным называется треугольник, у которого сумма длин двух сторон равна длине третьей стороны).')],
+  solution:[
+    P('Заметим, что если наибольшее число из четырёх больше суммы двух наименьших чисел в строке, то в такой четвёрке чисел можно выбрать три числа, которые не могут быть сторонами никакого треугольника, в том числе вырожденного. Тогда в ячейку E1 запишем формулу <strong>=МАКС(A1:D1)</strong> и скопируем её во все ячейки диапазона E2:E5000.'),
+    P('В ячейку F1 запишем формулу <strong>=МИН(A1:D1)</strong> и скопируем её во все ячейки диапазона F2:F5000.'),
+    P('В ячейку G1 запишем формулу <strong>=НАИМЕНЬШИЙ(A1:D1;2)</strong> и скопируем её во все ячейки диапазона G2:G5000. Таким образом, найдём наибольшее число и два наименьших числа в строке.'),
+    P('В ячейку H1 запишем формулу <strong>=ЕСЛИ(E1&gt;F1+G1;1;0)</strong> и скопируем её во все ячейки диапазона H2:H5000. Окончательно с помощью формулы <strong>=СУММ(H1:H5000)</strong> получим ответ — 3094.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie.py',
+`cnt = 0
+f = open('107_9.csv')
+for s in f:
+    a = list(map(int, s.split(';')))
+    a.sort()
+    if a[0] + a[1] < a[2] or a[0] + a[1] < a[3]:
+        cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`# Необходимо предварительно сохранить данные из таблицы LibreOffice Calc
+# в файл .csv с разделителем ';'
+ответ = 0
+for строка in open('9.csv'):
+    числа = sorted(list(map(int, строка.split(';'))))
+    if числа[3] > sum(числа[:2]):
+        ответ += 1
+print(ответ)`),
+    SUB('Приведём решение Сергея Донец на языке PascalABC.NET.'),
+    PAS(
+`uses XLSX;
+begin
+  var cnt := 0;
+  var data := ReadXLSXAsInts('46967.xlsx');
+  foreach var rw in data do
+    if rw.Combinations(3).Any(trio ->
+      begin
+        var (a, b, c) := trio.Order;
+        result := a + b < c;
+      end)
+    then cnt += 1;
+  Println(cnt);
+end.`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате xlsx.')
+  ]},
+{ id:5, num:59687, tag:'Повторы · средние', answer:'36',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке семь натуральных чисел. Определите количество строк таблицы, содержащих числа, для чисел которых выполнены оба условия:\n— в строке есть одно число, которое повторяется трижды, остальные четыре числа различны;\n— среднее арифметическое неповторяющихся чисел строки не больше повторяющегося числа.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Для решения задачи выпишем в столбцы от H до N повторяющиеся значения, в столбцы от P до V — значения без повторений. Выпишем в ячейку H1 формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=3;A1;"")'),
+    P('Данная формула вернет в ячейку значение из ячейки A1, если оно встречается три раза. Скопируем формулу на диапазон H1:N16000. В ячейку O1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(H1:N1;">0")=3;СУММ(H1:N1)/3;0)'),
+    P('и скопируем ее на диапазон O1:O16000. В данном столбце будет число, которое повторяется в строке 3 раза, или 0, если таких значений нет.'),
+    P('В ячейку P1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=1;A1;"")'),
+    P('и скопируем ее на диапазон P1:V16000. Данная формула вернет значение в ячейки, если они не повторяются. В ячейку W1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(P1:V1;">0")=4;СРЗНАЧ(P1:V1);10000)'),
+    P('и скопируем ее на диапазон W1:W16000. В данном столбце будет среднее арифметическое всех чисел строки, если строка удовлетворяет условию задачи.'),
+    P('В столбце X будем считать количество строк, удовлетворяющих нашему решению. Для этого введем формулу:'),
+    EQ('=ЕСЛИ(O1>=W1;1;0)'),
+    P('и скопируем ее на весь диапазон X1:X16000. Поскольку во всех строках числа натуральные, в строках, где нет трех одинаковых чисел, значение среднего арифметического всегда будет больше 0.'),
+    P('Посчитаем количество строк, удовлетворяющих нашему условию, формулой: <strong>=СУММ(X1:X16000)</strong>.'),
+    SUB('Приведём решение Бориса Савельева на языке Python.'),
+    PY('reshenie.py',
+`f = open('9.txt')
+cnt = 0
+for s in f:
+    a = list(map(int, s.split()))
+    if len(set(a)) == 5:
+        flag = 0
+        ch = 0
+        for i in range(0, len(a)):
+            if a.count(a[i]) == 3:
+                flag = 1
+                ch = a[i]
+        if flag == 1:
+            sr = (sum(a) - (ch*3))/4
+            if sr <= ch:
+                cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл требуется сохранить в формате txt.'),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('9.txt')
+count = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    pov = [x for x in m if m.count(x) == 3]
+    nepov = [x for x in m if m.count(x) == 1]
+    if len(pov) == 3 and len(nepov) == 4:
+        if (sum(nepov)/4) <= (pov[0]):
+            count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл требуется сохранить в формате txt.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_3.py',
+`# Необходимо предварительно сохранить данные из таблицы LibreOffice Calc
+# в файл .csv с разделителем ';'
+ответ = 0
+for строка in open('9.csv'):
+    числа = list(map(int, строка.split(';')))
+    повторы = [x for x in числа if числа.count(x) == 3]
+    уникамы = [x for x in числа if числа.count(x) == 1]
+    if len(повторы) == 3 and len(уникамы) == 4 and sum(уникамы)/4 <= повторы[0]:
+        ответ += 1
+print(ответ)`)
+  ]},
+{ id:6, num:68242, tag:'Соседи · повторы', answer:'1986',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел. Будем считать две заполненные ячейки <strong>соседними</strong>, если у них есть общая сторона или угол. У каждой ячейки в углах таблицы — три соседние, у не угловых ячеек в первых и последних строках и столбцах — по пять соседних, у внутренних ячеек таблицы — по восемь соседей.'),
+             P('Назовём ячейку таблицы <strong>интересной</strong>, если выполняются следующие условия:\n— число в данной ячейке больше не встречается в данной строке;\n— в соседних ячейках есть хотя бы одно число, большее, чем число в данной ячейке.'),
+             P('Определите количество строк таблицы, для которых выполнены следующие условия:\n— строка содержит не менее трёх интересных ячеек;\n— в строке есть повторяющиеся числа.')],
+  solution:[
+    P('Для начала добавим в начало пустую строку вначале и пустой столбец. Таким образом, мы получим, что у всех ячеек будет одинаковое количество соседних.'),
+    P('Найдем, сколько раз числа повторяются в строке. Для этого в ячейку I2 введем формулу:'),
+    EQ('=СЧЁТЕСЛИ($B2:$G2;B2)'),
+    P('и скопируем ее на диапазон I2:N16001.'),
+    P('Определим, является ли ячейка интересной, для этого в ячейку O2 введем формулу:'),
+    EQ('=ЕСЛИ(И(I2=1;ИЛИ(A2>B2;A1>B2;B1>B2;C1>B2;C2>B2;C3>B2;B3>B2;A3>B2));1;0)'),
+    P('и скопируем ее на диапазон O2:T16001.'),
+    P('Посчитаем количество интересных ячеек в строке. Для этого в ячейку U2 введем формулу:'),
+    EQ('=СУММ(O2:T2)'),
+    P('и скопируем ее на диапазон U2:U16001.'),
+    P('Проверим, выполняются ли для строки условия задачи. Для этого в ячейку V2 введем формулу:'),
+    EQ('=ЕСЛИ(И(СУММ(I2:N2)>6;U2>2);1;0)'),
+    P('и скопируем ее на диапазон V2:V16001.'),
+    P('Окончательно находим количество искомых строк:'),
+    EQ('=СУММ(V2:V16001)'),
+    P('и получаем ответ — 1986.'),
+    SUB('Приведём решение Игоря Левшина на языке Python.'),
+    PY('reshenie.py',
+`r = open('09.txt')
+r = [list(map(int, st.split())) for st in r]
+count = 0
+r.insert(0, [0, 0, 0, 0, 0, 0, 0, 0])
+r.append([0, 0, 0, 0, 0, 0, 0, 0])
+for i in r:
+    i.insert(0, 0)
+    i.append(0)
+for i in range(1, len(r) - 1):
+    k_i = 0
+    for j in range(1, 7):
+        if r[i].count(r[i][j]) == 1:
+            t = r[i][j]
+            if (t < r[i][j-1] or t < r[i][j+1] or t < r[i-1][j-1] or t < r[i-1][j] or t < r[i-1][j+1]
+                    or t < r[i+1][j-1] or t < r[i+1][j] or t < r[i+1][j+1]):
+                k_i += 1
+    if k_i >= 3 and len(set(r[i])) < 7:
+        count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Для программного решения файл exсel необходимо сохранить как текстовый документ.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`# Необходимо предварительно сохранить данные из таблицы LibreOffice Calc
+# в файл .csv с разделителем ';'
+def макс_сосед(a, i, j):  # максимальное число в соседних ячейках
+    # соседи - это список индексов соседних ячеек
+    соседи = [(x, y) for x in range(max(i-1, 0), min(i+2, len(a)))
+              for y in range(max(j-1, 0), min(j+2, len(a[i])))]
+    соседи.remove((i, j))  # удаляем индексы исходной ячейки
+    return max([a[x][y] for x, y in соседи])
+
+ответ = 0
+a = [list(map(int, s.split(';'))) for s in open('9.csv')]
+for i in range(len(a)):
+    интересных = 0
+    for j in range(len(a[i])):
+        if a[i].count(a[i][j]) == 1 and макс_сосед(a, i, j) > a[i][j]:
+            интересных += 1
+    if интересных >= 3 and len(set(a[i])) < len(a[i]):
+        ответ += 1
+print(ответ)`)
+  ]},
+{ id:7, num:56537, tag:'Повторы · средние', answer:'1770',
+  condition:[P('В каждой строке электронной таблицы записаны шесть натуральных чисел.'),
+             P('Определите, сколько в таблице строк, для которых выполнены следующие условия:\n— в строке есть как повторяющиеся, так и неповторяющиеся числа;\n— среднее арифметическое всех неповторяющихся чисел строки меньше, чем среднее арифметическое всех повторяющихся чисел этой строки.'),
+             P('При вычислении средних значений каждое число учитывается столько раз, сколько оно встречается в строке.'),
+             P('В ответе запишите число — количество строк, для которых выполнены эти условия.')],
+  solution:[
+    P('Для начала посчитаем, сколько раз встречается то или иное число в строке, для этого в ячейку G1 впишем <strong>=СЧЁТЕСЛИ($A1:$F1;A1)</strong> и растянем до ячейки L1 и вниз, до самого конца таблицы. Теперь найдем количество удовлетворяющих нас строк, впишем'),
+    EQ('=ЕСЛИ(И(СУММ(G1:L1)>6;ИЛИ(G1=1;H1=1;I1=1;J1=1;K1=1;L1=1));1;0)'),
+    P('в ячейку M1. Найдем теперь среднее арифметическое повторяющихся и неповторяющихся чисел. В ячейку N1 вписываем:'),
+    EQ('=ЕСЛИ(G1=1;A1;"")'),
+    P('и протягиваем до S1 и до конца таблицы. В ячейку T1 записываем:'),
+    EQ('=ЕСЛИ(M1=1;СРЗНАЧ(N1:S1);"")'),
+    P('Аналогично находим среднее арифметическое для повторяющихся чисел (для них <strong>=ЕСЛИ(G1&gt;1;A1;"")</strong>). Окончательно находим количество искомых строк. Для этого в ячейку AB1 записываем следующее: <strong>=ЕСЛИ(T1&lt;AA1;1;"")</strong> и протягиваем до конца таблицы. Находим сумму с помощью формулы <strong>=СУММ(AB1:AB6400)</strong> и получаем ответ — 1770.'),
+    NOTE('<strong>Примечание.</strong> В файле приведенного задания СтатГрад используются нули, что противоречит определению «натуральные числа». Данная опечатка не влияет на ответ.'),
+    SUB('Приведём решение Дарьи Ковалевой на языке Python.'),
+    PY('reshenie.py',
+`f = open('09.txt')
+count = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    p = [int(x) for x in m if m.count(x) > 1]
+    n = [int(x) for x in m if m.count(x) == 1]
+    if len(p) > 0 and len(n) > 0:
+        if sum(n)/len(n) < sum(p)/len(p):
+            count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('09.csv')
+cnt = 0
+for s in f:
+    a = list(map(int, s.split(';')))
+    p = []
+    n = []
+    for i in range(len(a)):
+        if a.count(a[i]) > 1 and len(set(a)) < 6:
+            p.append(a[i])
+        else:
+            n.append(a[i])
+    if len(p) > 0 and len(n) > 0:
+        if sum(n)/len(n) < sum(p)/len(p):
+            cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате csv.')
+  ]},
+{ id:8, num:59834, tag:'Повторы · средние', answer:'613',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел. Определите количество строк таблицы, содержащих числа, для которых выполнены оба условия:\n— в строке есть только два равных числа, остальные 4 различны;\n— сумма повторяющихся чисел меньше, чем среднее арифметическое остальных чисел строки.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Для решения задачи выпишем в столбцы от G до L повторяющиеся значения. Выпишем в ячейку G1 формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$F1;A1)=2;A1;"")'),
+    P('Данная формула вернет в ячейку значение из ячейки A1, если оно встречается два раза. Скопируем формулу на диапазон G1:L50000. В ячейку M1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(G1:L1;">0")=2;СУММ(G1:L1);0)'),
+    P('и скопируем ее на диапазон M1:M50000. В данном столбце будет сумма чисел, которые повторяется в строке 2 раза, или 0, если таких значений нет.'),
+    P('В ячейку N1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$F1;A1)=1;A1;"")'),
+    P('и скопируем ее на диапазон N1:S50000. Данная формула вернет значение в ячейки, если они не повторяются.'),
+    P('В ячейку T1 выпишем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(N1:S1;">0")=4;СРЗНАЧ(N1:S1);0)'),
+    P('и скопируем ее на диапазон T1:T50000. В данном столбце будет среднее арифметическое всех чисел строки, если строка удовлетворяет условию задачи.'),
+    P('В столбце U будем считать количество строк, удовлетворяющих нашему решению. Для этого введем формулу:'),
+    EQ('=ЕСЛИ(M1<T1;1;0)'),
+    P('и скопируем ее на весь диапазон U1:U50000. Посчитаем количество строк, удовлетворяющих нашему условию, формулой:'),
+    EQ('=СУММ(U1:U50000)'),
+    SUB('Приведём решение Бориса Савельева на языке Python.'),
+    PY('reshenie.py',
+`f = open('9.txt')
+cnt = 0
+for s in f:
+    a = list(map(int, s.split()))
+    if len(set(a)) == 5:
+        suma = 0
+        sr = 0
+        for i in range(0, len(a)):
+            if a.count(a[i]) == 2:
+                suma += a[i]
+        sr = (sum(a) - suma)/4
+        if suma < sr:
+            cnt += 1
+print(cnt)`),
+    SUB('Приведём решение Ильи Андрианова на языке Python.'),
+    PY('reshenie_2.py',
+`count = 0
+for s in open('9.txt'):
+    M = [int(x) for x in s.split()]
+    A = [x for x in M if M.count(x) == 2]
+    B = [x for x in M if M.count(x) == 1]
+    if len(A) == 2 and len(B) > 0:
+        if sum(A) < (sum(B)/len(B)):
+            count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл требуется сохранить в формате txt.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie_3.py',
+`f = open('99.csv')
+k = 0
+p = []
+for s in f:
+    a = sorted(list(map(int, s.split(';'))))
+    for i in range(len(a) - 1):
+        if a[i] == a[i+1] and len(set(a)) == 5:
+            p.append(a[i])
+            if (a[i])*2 < (sum(a) - ((a[i])*2))/4:
+                k += 1
+print(k)`),
+    NOTE('<strong>Примечание.</strong> Файл требуется сохранить в формате csv.')
+  ]},
+{ id:9, num:38943, tag:'Геометрия · треугольник', answer:'1074',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке три натуральных числа.'),
+             P('Определите, сколько среди заданных троек чисел таких, которые могут быть сторонами остроугольного треугольника.')],
+  solution:[
+    P('Заметим, что треугольник является остроугольным, если квадрат длины наибольшей стороны треугольника будет меньше суммы квадратов длин других двух сторон. Тогда в ячейке D1 запишем формулу <strong>=(МАКС(A1:C1))^2</strong> и скопируем её во все ячейки диапазона D2:D5000. В ячейке E1 запишем формулу:'),
+    EQ('=(МИН(A1:C1))^2+(СУММ(A1:C1)-МИН(A1:C1)-МАКС(A1:C1))^2'),
+    P('и скопируем её во все ячейки диапазона E2:E5000. Таким образом, получим квадрат длины наибольшей стороны и сумму квадратов других двух сторон для каждой тройки чисел. После этого в ячейку F1 запишем формулу <strong>=ЕСЛИ(D1&lt;E1;1;0)</strong> и скопируем её во все ячейки диапазона F2:F5000. Теперь, воспользовавшись формулой <strong>=СУММ(F1:F5000)</strong>, получим ответ — 1074.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie.py',
+`cnt = 0
+f = open('09.csv')
+for s in f:
+    a = list(map(int, s.split(';')))
+    a.sort()
+    if a[0]**2 + a[1]**2 > a[2]**2:
+        cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Артёма Гридина на языке Python.'),
+    PY('reshenie_2.py',
+`print([True if y[2]**2 < y[1]**2 + y[0]**2 else False
+       for y in tuple(map(lambda x: sorted(tuple(map(int, x.split(';')))),
+                          open('09.csv').read().splitlines()))].count(True))`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Сергея Донец на PascalABC.NET.'),
+    PAS(
+`//Файл следует сохранить в формате .xlsx или .txt или .csv
+//выбрать переменную соответствующую расширению файла:
+//не используемые переменные закомментировать или удалить = использовать только, которая соответствует расширению файла
+uses XLSX;
+begin
+  var xlsx := ReadXLSXAsInts('09.xlsx');
+  //var txt := ReadAllLines('09.txt').Select(n -> n.ToIntegers);
+  //var csv := ReadAllLines('09.csv').Select(t -> t.Replace(';', ' ')).Select(n -> n.ToIntegers);
+  xlsx  // → xlsx txt csv → выбрать переменную соответствующую расширению файла
+    .Select(n -> n.Order).Count(\\(a, b, c) -> a*a + b*b > c*c).Println;
+end.`)
+  ]},
+{ id:10, num:81475, tag:'Номер строки · повторы', answer:'24959',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел. Определите наибольший номер строки таблицы, для которой выполнены оба условия:\n— в строке есть одно число, которое повторяется трижды, остальные три числа различны;\n— повторяющееся число строки больше, чем среднее арифметическое ее неповторяющихся чисел.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Сначала проверим первое условие. Для этого в ячейку G1 введем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A1:$F1;A1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона G1:L25000.'),
+    P('В ячейку M1 введем формулу:'),
+    EQ('=ЕСЛИ(И(СЧЁТЕСЛИ(G1:L1;1)=3;СЧЁТЕСЛИ(G1:L1;3)=3);1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона M2:M25000. Если в строке 3 повторяющихся числа и 3 различных, в ячейке М будет стоять 1, иначе будет стоять 0. Для проверки второго условия в ячейку N1 введем формулу:'),
+    EQ('=ЕСЛИ(G1=3;A1;"")'),
+    P('и скопируем эту формулу в ячейки диапазона N1:S25000. В данном диапазоне мы получим только повторяющиеся трижды числа.'),
+    P('В ячейку Т1 введем формулу:'),
+    EQ('=СУММ(N1:S1)/3'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона Т2:Т25000. В этом столбце будет число, повторяющиеся трижды.'),
+    P('В ячейку U1 введем формулу:'),
+    EQ('=(СУММ(A1:F1)-T1*3)/3'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона U2:U25000. В этом столбце будет среднее арифметическое не повторяющихся чисел. (Заметим, что для строк без повторяющихся чисел эта формула не будет правильно работать, но такие строки не подходят по первому условию.) Проверим строки, подходящие под оба условия. Для этого в ячейку V1 введем формулу:'),
+    EQ('=ЕСЛИ(И(M1=1;T1>U1);1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона V2:V25000.'),
+    P('Включим фильтр по столбцу V, оставим значение только 1, наибольший номер строки таблицы, для которой выполнены оба условия: 24959.'),
+    P('получим ответ — 24959.'),
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`f = open('demo_2025_9.txt')
+number = 0
+otv = []
+for s in f:
+    number += 1
+    m = [int(x) for x in s.split()]
+    p3 = [x for x in m if m.count(x) == 3]
+    n = [x for x in m if m.count(x) == 1]
+    if len(p3) == 3 and len(n) == 3:
+        if (sum(p3)) > (sum(n)):
+            otv.append(number)
+print(max(otv))`),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`номер = 0
+for строка in open('9.csv'):
+    номер += 1
+    числа = list(map(int, строка.split(';')))
+    повторы = [x for x in числа if числа.count(x) == 3]
+    уникамы = [x for x in числа if числа.count(x) == 1]
+    if len(повторы) == 3 and len(уникамы) == 3 and повторы[0]*3 > sum(уникамы):
+        ответ = номер
+print(ответ)`)
+  ]},
+{ id:11, num:45243, tag:'Мин/макс · квадраты', answer:'2640',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке пять натуральных чисел.'),
+             P('Определите количество строк таблицы, в которых квадрат суммы максимального и минимального чисел в строке больше суммы квадратов трёх оставшихся.')],
+  solution:[
+    P('Для каждой строки найдём квадрат суммы максимального и минимального чисел в строке и сумму квадратов трёх оставшихся. В ячейке F1 запишем формулу <strong>=(МАКС(A1:E1)+МИН(A1:E1))^2</strong> и скопируем её во все ячейки диапазона F2:F3200.'),
+    P('В ячейке G1 запишем формулу <strong>=СУММКВ(A1:E1)-МАКС(A1:E1)^2-МИН(A1:E1)^2</strong> и скопируем её во все ячейки диапазона G2:G3200.'),
+    P('Если число в ячейке столбца F больше соседнего числа в ячейке столбца G, будем учитывать эту строку. В ячейке H1 запишем формулу <strong>=ЕСЛИ(F1&gt;G1;1;0)</strong> и скопируем её во все ячейки диапазона H2:H3200. Таким образом, с помощью формулы <strong>=СУММ(H1:H3200)</strong> получим ответ — 2640.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie.py',
+`cnt = 0
+f = open('9.csv')
+for s in f:
+    a = list(map(int, s.split(';')))
+    a.sort()
+    if (min(a) + max(a))**2 > a[1]**2 + a[2]**2 + a[3]**2:
+        cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('107_9.txt')
+count = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    m.sort()
+    if (m[0] + m[-1])**2 > m[1]**2 + m[2]**2 + m[3]**2:
+        count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_3.py',
+`# Необходимо предварительно сохранить данные из таблицы LibreOffice Calc
+# в файл .csv с разделителем ';'
+k = 0
+for s in open('9.csv'):
+    a = sorted(map(int, s.split(';')))
+    if (a[0] + a[-1])**2 > sum([x**2 for x in a[1:-1]]):
+        k += 1
+print(k)`)
+  ]},
+{ id:12, num:89746, tag:'Мин/макс · пары', answer:'2354',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке четыре натуральных числа.'),
+             P('Определите количество строк таблицы, содержащих числа, для которых выполнены оба условия:\n— наибольшее из четырёх чисел меньше суммы трёх других;\n— четыре числа нельзя разбить на две пары чисел с равными суммами.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    SUB('Приведём решение Юрия Красильникова в электронных таблицах.'),
+    P('В ячейку E1 записываем формулу'),
+    EQ('=2*МАКС(A1:D1)<СУММ(A1:D1)'),
+    P('В ячейку F1 записываем формулу'),
+    EQ('=2*(МАКС(A1:D1)+МИН(A1:D1))<>СУММ(A1:D1)'),
+    P('В ячейку G1 записываем формулу'),
+    EQ('=И(E1:F1)'),
+    P('Размножаем ячейки E1:G1 до конца данных.'),
+    P('В ячейку H1 записываем формулу <strong>=СУММ(G:G)</strong> и получаем ответ.'),
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`f = open('1_9.csv')
+count = 0
+for i in f:
+    s = [int(x) for x in i.split(';')]
+    if max(s) < sum(s) - max(s):
+        if s[0] + s[1] != s[2] + s[3] and s[0] + s[2] != s[1] + s[3] and s[0] + s[3] != s[1] + s[2]:
+            count += 1
+print(count)`),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('1_9.csv')
+k = 0
+for s in f:
+    a = sorted(map(int, s.split(';')))
+    if a[3] < sum(a[:3]) and a[0] + a[3] != a[1] + a[2]:
+        k += 1
+print(k)`)
+  ]},
+{ id:13, num:69914, tag:'Повторы · средние', answer:'12',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел. Определите количество строк таблицы, содержащих числа, для чисел которых выполнены оба условия:\n— в строке есть одно число, которое повторяется трижды, остальные три числа различны;\n— повторяющееся число строки не меньше, чем среднее арифметическое трёх её неповторяющихся чисел.'),
+             P('В ответе запишите только число.')],
+  solution:[
+    P('Сначала проверим первое условие. Для этого в ячейку G1 введем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A1:$F1;A1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона G1:L20000.'),
+    P('В ячейку M1 введем формулу:'),
+    EQ('=ЕСЛИ(И(СЧЁТЕСЛИ(G1:L1;1)=3;СЧЁТЕСЛИ(G1:L1;3)=3);1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона M2:M20000. Если в строке 3 повторяющихся числа и 3 различных, в ячейке М будет стоять 1, иначе будет стоять 0.'),
+    P('Для проверки второго условия в ячейку N1 введем формулу:'),
+    EQ('=ЕСЛИ(G1=3;A1;"")'),
+    P('и скопируем эту формулу в ячейки диапазона N1:S20000. В данном диапазоне мы получим только повторяющиеся трижды числа.'),
+    P('В ячейку Т1 введем формулу:'),
+    EQ('=СУММ(N1:S1)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона Т2:Т20000. В этом столбце будет сумма повторяющихся чисел.'),
+    P('В ячейку U1 введем формулу:'),
+    EQ('=(СУММ(A1:F1)-T1)/3'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона U2:U20000. В этом столбце будет среднее арифметическое не повторяющихся чисел. (Заметим, что для ячеек, в которых число не повторяющихся чисел не равно 3, формула не будет давать правильное значение среднего, но такие строки нам не подходят по первому условию.)'),
+    P('Проверим строки, подходящие под оба условия. Для этого в ячейку V1 введем формулу:'),
+    EQ('=ЕСЛИ(И(M1=1;T1/3>=U1);1;0)'),
+    P('и скопируем эту формулу во все оставшиеся ячейки диапазона U2:U20000.'),
+    P('Окончательно воспользовавшись формулой:'),
+    EQ('=СУММ(V:V)'),
+    P('получим ответ — 12.'),
+    SUB('Приведём решение Юрия Лысакова на языке Python.'),
+    PY('reshenie.py',
+`f = open('69914.txt')
+a = []
+count = 0
+for i in f:
+    a = [int(j) for j in i.split()]  # считываем строку и переводим ее в целочисленный список
+    s, p, k = 0, 0, 0
+    for i in a:  # ищем элементы которые повторяются 1 или 3 раза
+        if a.count(i) == 1:
+            s += i
+            k += 1
+        if a.count(i) == 3:
+            p = i
+    if p != 0 and k == 3:  # первое условие задачи
+        if p >= (s/3):
+            count += 1  # второе условие
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('69914.txt')
+ks = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    p = [x for x in m if m.count(x) == 3]
+    n = [x for x in m if m.count(x) == 1]
+    if len(p) == 3 and len(n) == 3 and p[0] >= sum(n)/3:
+        ks += 1
+print(ks)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.')
+  ]},
+{ id:14, num:55626, tag:'Повторы · столбцы', answer:'250',
+  condition:[P('В каждой строке электронной таблицы записаны шесть натуральных чисел.'),
+             P('Назовём ячейку таблицы <strong>хорошей</strong>, если для неё выполняются следующие условия:\n— число в данной ячейке не встречается в других ячейках этой же строки;\n— число в данной ячейке ровно 50 раз встречается в других строках таблицы.'),
+             P('Определите количество строк таблицы, содержащих хотя бы одну хорошую ячейку.')],
+  solution:[
+    P('Для начала посчитаем, сколько раз встречается то или иное число в строках, для этого в ячейку G1 впишем <strong>=СЧЁТЕСЛИ($A1:$F1;A1)</strong> и растянем до ячейки L1 и вниз, до самого конца таблицы. Теперь найдем сколько раз число встречается в таблице, в ячейку M1 впишем формулу:'),
+    EQ('=СЧЁТЕСЛИ($A:$F;A1)'),
+    P('и скопируем формулу до ячейки R6000.'),
+    P('Отметим хорошие ячейки, для этого введем в ячейку S1 формулу и скопируем ее до ячейки X6000:'),
+    EQ('=ЕСЛИ(И(G1=1;M1=51);1;0)'),
+    P('В столбце Y будем считать количество хороших ячеек в строке, для этого в ячейку Y1 введем формулу и скопируем ее до ячейки Y6000: <strong>=СУММ(S1:X1)</strong>.'),
+    P('В столбце Z будем считать количество строк, содержащих хорошие ячейки, для этого в ячейку Z1 введем формулу и скопируем ее до ячейки Z6000:'),
+    EQ('=ЕСЛИ(Y1>=1;1;0)'),
+    P('Окончательно находим количество искомых строк. Для этого в ячейку AA1 записываем следующее:'),
+    EQ('=СУММ(Z1:Z6000)'),
+    P('и получаем ответ 250.'),
+    SUB('Приведём решение Юрия Красильникова.'),
+    P('В ячейку G1 запишем формулу'),
+    EQ('=И(СЧЁТЕСЛИ($A1:$F1;A1)=1;СЧЁТЕСЛИ($A:$F;A1)=51)'),
+    P('Скопируем её в ячейки H1:L1.'),
+    P('В ячейку M1 запишем формулу <strong>=ИЛИ(G1:L1)</strong> и скопируем ее до конца списка.'),
+    P('В ячейку N1 запишем формулу <strong>=СУММ(M:M)</strong> и получим ответ.'),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie.py',
+`a = [list(map(int, s.split(';'))) for s in open('09.csv')]
+b = [n for x in a for n in x]
+d = {n: b.count(n) for n in set(b)}
+ans = sum(any([x.count(n) == 1 and d[n] == 51 for n in x]) for x in a)
+print(ans)`)
+  ]},
+{ id:15, num:76224, tag:'Номер строки · повторы', answer:'3807',
+  condition:[P('В файле электронной таблицы Задание_9.xlsx в каждой строке записаны семь натуральных чисел.'),
+             P('Определите номер строки таблицы с наименьшей суммой чисел в строке, для которой выполнены три условия:\n— в строке только одно число повторяется трижды, остальные четыре числа различны;\n— среднее арифметическое неповторяющихся чисел строки не меньше повторяющегося числа\n— максимальное число строки не кратно минимальному.')],
+  solution:[
+    SUB('Приведём решение Юрия Красильникова.'),
+    P('В столбцы H:N копируем числа, которые повторяются трижды. В ячейку H1 внесем формулу <strong>=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=3;A1;"")</strong> и размножим её в ячейки I1:N1'),
+    P('В столбцы O:U копируем числа, которые не повторяются. В ячейку O1 внесем формулу <strong>=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=1;A1;"")</strong> и размножим её в ячейки P1:U1'),
+    P('В столбце V сформируем первое условие. Внесем в ячейку V1 формулу'),
+    EQ('=И(СЧЁТЕСЛИ(H1:N1;"")=4;СЧЁТЕСЛИ(O1:U1;"")=3)'),
+    P('В столбце W сформируем второе условие. Внесем в ячейку W1 формулу'),
+    EQ('=СРЗНАЧ(O1:U1)>=МАКС(H1:N1)'),
+    P('В столбце X сформируем третье условие. Внесем в ячейку X1 формулу'),
+    EQ('=ОСТАТ(МАКС(A1:G1);МИН(A1:G1))<>0'),
+    P('В столбце Y сформируем логическое произведение условий. Внесем в ячейку Y1 формулу'),
+    EQ('=И(V1:X1)'),
+    P('В ячейки столбца Z вставим формулу, которая выведет сумму исходных чисел для тех строк, для которых выполнены условия. Формула в ячейке Z1 такая:'),
+    EQ('=ЕСЛИ(Y1;СУММ(A1:G1);"")'),
+    P('В той ячейке столбца AA, в которой эта сумма будет минимальной, выведем номер строки. Формула для ячейки AA1:'),
+    EQ('=ЕСЛИ(Z1=МИН(Z:Z);СТРОКА();"")'),
+    P('Размножим ячейки H1:AA1 вниз до конца данных.'),
+    P('В ячейку AB1 внесем формулу <strong>=МАКС(AA:AA)</strong> и получим ответ.'),
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`# Скопируйте таблицу в текстовый файл
+S = []
+for i, st in enumerate(open('9_11.txt').readlines()):
+    li = list(map(int, st.split()))
+    v_0 = list(filter(lambda x: li.count(x) == 1, li))
+    v_1 = list(filter(lambda x: li.count(x) == 3, li))
+    if len(v_0) == 4 and v_1 and sum(v_0)/4 >= v_1[0] and max(li) % min(li):
+        S.append([sum(li), i + 1])
+print(sorted(S)[0][1])`)
+  ]},
+{ id:16, num:48457, tag:'Повторы · суммы', answer:'456',
+  condition:[P('В каждой строке электронной таблицы записаны шесть натуральных чисел.'),
+             P('Определите, сколько в таблице строк, для которых выполнены следующие условия:\n— в строке встречается ровно четыре различных числа: два из них по два раза, два — по одному;\n— сумма повторяющихся чисел (без учёта повторений, то есть каждое число входит в сумму один раз) больше суммы неповторяющихся.'),
+             P('В ответе запишите число — количество строк, для которых выполнены эти условия.')],
+  solution:[
+    P('Для решения задачи выпишем в столбцы от G до L повторяющиеся значения, в столбцы от M до R — значения без повторений.'),
+    P('Выпишем в ячейку G1 формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$F1;A1)=2;A1;"")'),
+    P('Данная формула вернет в ячейку значение из ячейки A1, если оно встречается более 1 раза. Скопируем формулу на диапазон G1:L6400.'),
+    P('В ячейку М1 выпишем формулу <strong>=ЕСЛИ(G1="";A1;"")</strong> и скопируем ее на диапазон M1:R6400. Данная формула вернет значение в ячейки, если они не повторяются.'),
+    P('В столбце S будем считать количество строк, удовлетворяющих нашему решению. Для этого введем формулу:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ(G1:L1;"")=2;ЕСЛИ(СУММ(G1:L1)/2>СУММ(M1:R1);1;0);0)'),
+    P('и скопируем ее на весь диапазон S1:S6400.'),
+    P('Посчитаем количество строк, удовлетворяющих нашему условию, формулой: <strong>=СУММ(S1:S6400)</strong>.'),
+    SUB('Приведём решение Бориса Савельева на языке Python.'),
+    PY('reshenie.py',
+`f = open('9.csv')
+cnt = 0
+for s in f:
+    a = list(map(int, s.split(';')))
+    if len(set(a)) == 4:
+        suma1 = 0
+        suma2 = 0
+        for i in range(0, len(a)):
+            if a.count(a[i]) == 2:
+                suma1 += a[i]
+        if suma1 != 0:
+            suma2 = sum(a) - suma1
+            suma1 //= 2
+            if suma1 > suma2:
+                cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Михаила Глинского на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('09.txt')
+count = 0
+for s in f:
+    m = [int(x) for x in s.split()]
+    pov = [x for x in m if m.count(x) == 2]
+    nepov = [x for x in m if m.count(x) == 1]
+    if len(pov) == 4 and sum(set(pov)) > sum(nepov):
+        count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.')
+  ]},
+{ id:17, num:89192, tag:'Номер строки · порядок', answer:'1891670',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке семь целых чисел.'),
+             P('Определите сумму номеров всех строк таблицы, содержащих числа, для которых выполнены оба условия:\n— в строке одно число повторяется четыре раза, остальные три числа различны;\n— все числа расположены в неубывающем порядке.'),
+             P('В ответе запишите только целое число.')],
+  solution:[
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`f = open('9.txt')
+count = 0
+otv = 0
+for s in f:
+    count += 1
+    c = [int(x) for x in s.split()]
+    c_4 = [x for x in c if c.count(x) == 4]
+    ne_povtor = [x for x in c if c.count(x) == 1]
+    if len(c_4) == 4 and len(ne_povtor) == 3:
+        if c[0] <= c[1] <= c[2] <= c[3] <= c[4] <= c[5] <= c[6]:
+            otv += count
+print(otv)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.')
+  ]},
+{ id:18, num:85685, tag:'Номер строки · повторы', answer:'448',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке семь целых чисел.'),
+             P('Определите наименьшее повторяющееся число строки таблицы c наибольшим номером, для которой выполнены оба условия:\n— в строке одно число повторяется трижды, одно число дважды, остальные числа различны;\n— сумма неповторяющихся чисел не больше минимального из повторяющихся чисел строки.'),
+             P('В ответе запишите абсолютное значение полученного результата.')],
+  solution:[
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`f = open('99.txt')
+count = 0
+otv = []
+for s in f:
+    count += 1
+    c = [int(x) for x in s.split()]
+    c_tri = [x for x in c if c.count(x) == 3]
+    c_dva = [x for x in c if c.count(x) == 2]
+    ne_povtor = [x for x in c if c.count(x) == 1]
+    if len(c_tri) == 3 and len(c_dva) == 2 and len(ne_povtor) == 2:
+        if min(min(c_tri), min(c_dva)) >= sum(ne_povtor):
+            otv.append((abs(min(min(c_tri), min(c_dva)))))
+print(otv[-1])`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.')
+  ]},
+{ id:19, num:84671, tag:'Номер строки · чётность', answer:'1509',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке шесть натуральных чисел.'),
+             P('Определите сумму чисел в строке таблицы с наибольшим номером, содержащей числа, для которых выполнены оба условия:\n— в строке все числа расположены в порядке возрастания;\n— количество чётных и нечётных чисел в строке одинаково.'),
+             P('В ответе запишите только одно число.')],
+  solution:[
+    SUB('Приведём решение на языке Python.'),
+    PY('reshenie.py',
+`otv = []
+f = open('9.csv')
+for s in f:
+    a = list(map(int, s.split(' ')))
+    cet = [i for i in a if i % 2 == 0]
+    necet = [i for i in a if i % 2 != 0]
+    if a[0] < a[1] < a[2] < a[3] < a[4] < a[5]:
+        if len(cet) == len(necet):
+            otv.append(sum(a))
+print(otv[-1])`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Бориса Савельева на языке Python.'),
+    PY('reshenie_2.py',
+`f = open('9.txt')
+for i in f:
+    a = ([int(x) for x in i.split()])
+    if len(set(a)) == len(a) and a == sorted(a):
+        k1 = 0
+        k2 = 0
+        for j in range(len(a)):
+            if a[j] % 2 == 0:
+                k1 += 1
+            else:
+                k2 += 1
+        if k1 == k2:
+            k = sum(a)
+print(k)`),
+    SUB('Приведём решение Юрия Красильникова на языке Python.'),
+    PY('reshenie_3.py',
+`for строка in open('9.csv'):
+    числа = list(map(int, строка.split(';')))
+    if числа == sorted(set(числа)) and sum(x % 2 for x in числа) == 3:
+        ответ = sum(числа)
+print(ответ)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате CSV.'),
+    SUB('Приведём решение Юрия Красильникова в LibreOffice Calc.'),
+    P('Открываем файл с данными.'),
+    P('В ячейку G1 вписываем формулу <strong>=A1&lt;B1</strong> и копируем её в ячейки H1:K1.'),
+    P('В ячейку L1 вписываем формулу <strong>=И(G1:K1)</strong>. Если в этой ячейке «Истина», то числа в строке расположены в порядке возрастания.'),
+    P('В ячейку M1 вписываем формулу <strong>=ОСТАТ(A1;2)</strong> и копируем её в ячейки N1:R1.'),
+    P('В ячейку S1 вписываем формулу <strong>=СУММ(M1:R1)=3</strong>. Если в этой ячейке «Истина», то в строке три нечётных числа.'),
+    P('В ячейку T1 вписываем формулу <strong>=ЕСЛИ(И(L1;S1);СУММ(A1:F1);"")</strong>.'),
+    P('Размножаем строку G1:T1 до конца данных в таблице.'),
+    P('Вызываем Стандартный фильтр (меню Данные) и прописываем в нём условие: в столбце T число&gt;0.'),
+    P('На экране остаётся пять строк, число 1509 в столбце T в нижней строке (№ 7169) - это и есть наш ответ.')
+  ]},
+{ id:20, num:39238, tag:'Геометрия · треугольник', answer:'2',
+  condition:[P('Откройте файл электронной таблицы, содержащей в каждой строке три натуральных числа.'),
+             P('Определите, сколько среди заданных троек чисел таких, которые могут быть сторонами прямоугольного треугольника.')],
+  solution:[
+    P('Заметим, что треугольник является прямоугольным, если квадрат длины гипотенузы треугольника будет равен сумме квадратов длин катетов этого треугольника. Тогда в ячейке D1 запишем формулу <strong>=(МАКС(A1:C1))^2</strong> и скопируем её во все ячейки диапазона D2:D5000. В ячейке E1 запишем формулу:'),
+    EQ('=(МИН(A1:C1))^2+(СУММ(A1:C1)-МИН(A1:C1)-МАКС(A1:C1))^2'),
+    P('и скопируем её во все ячейки диапазона E2:E5000. Таким образом, получим квадрат длины гипотенузы и сумму квадратов катетов для каждой тройки чисел. После этого в ячейку F1 запишем формулу <strong>=ЕСЛИ(D1=E1;1;0)</strong> и скопируем её во все ячейки диапазона F2:F5000. Теперь, воспользовавшись формулой <strong>=СУММ(F1:F5000)</strong>, получим ответ — 2.'),
+    SUB('Приведём решение Сергея Калугина на языке Python.'),
+    PY('reshenie.py',
+`f = open('09.csv')
+cnt = 0
+for s in f:
+    a = list(map(int, s.split(';')))
+    for i in range(len(a) - 2):
+        if (a[i]**2 + a[i+1]**2 == a[i+2]**2) or (a[i]**2 + a[i+2]**2 == a[i+1]**2) or (a[i+1]**2 + a[i+2]**2 == a[i]**2):
+            cnt += 1
+print(cnt)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате csv.'),
+    SUB('Приведём решение Ильи Андрианова на языке Python.'),
+    PY('reshenie_2.py',
+`count = 0
+for s in open('9.txt'):
+    M = sorted(int(x) for x in s.split())
+    if M[0]**2 + M[1]**2 == M[2]**2:
+        count += 1
+print(count)`),
+    NOTE('<strong>Примечание.</strong> Файл следует сохранить в формате txt.'),
+    SUB('Приведём решение Сергея Донец на языке PascalABC.NET.'),
+    P('Файл следует сохранить в формате .xlsx или .txt или .csv. Выбрать переменную соответствующую расширению файла, не используемые переменные закомментировать или удалить, использовать только ту, которая соответствует расширению файла:'),
+    PAS(
+`uses XLSX;
+begin
+  var xlsx := ReadXLSXAsInts('09.xlsx');
+  var txt := ReadAllLines('09.txt').Select(n -> n.ToIntegers);
+  var csv := ReadAllLines('09.csv').Select(t -> t.Replace(';', ' ')).Select(n -> n.ToIntegers);
+  csv  // xlsx txt csv выбрать переменную соответствующую расширению файла
+    .Select(n -> n.Order)
+    .Count(\\(a, b, c) -> a*a + b*b = c*c)
+    .Println;
+end.`)
+  ]}
+];
+
+/* ================= состояние ================= */
+const state={tab:'theory',a1:{},ok1:{},s1:{},a2:{}};
+
+/* ================= теория ================= */
+function renderTheory(){
+  const app=$('#app');app.innerHTML='';
+
+  const c1=document.createElement('section');c1.className='card';
+  c1.innerHTML=`
+    <h2 class="card-title">Что проверяет задание 9</h2>
+    <p>В задании дана большая электронная таблица: в каждой строке записано несколько чисел (чаще всего 3, 4, 5, 6 или 7). Нужно посчитать <strong>количество строк</strong>, удовлетворяющих условиям, либо найти <strong>номер строки</strong> или <strong>сумму чисел</strong> в подходящей строке. Строк может быть десятки тысяч — вручную не перебрать.</p>
+    <p>Основные сюжеты условий:</p>
+    <ul>
+      <li><strong>Повторы:</strong> все числа различны; ровно одна пара; число повторяется трижды; четыре различных числа и т. п.</li>
+      <li><strong>Средние и суммы:</strong> сравнение среднего арифметического повторяющихся и неповторяющихся чисел, суммы минимума и максимума с суммой остальных.</li>
+      <li><strong>Геометрия:</strong> тройки и четвёрки чисел как стороны треугольника (остроугольный, прямоугольный, невозможный) или рёбра параллелепипеда.</li>
+      <li><strong>Соседи и столбцы:</strong> число встречается в столбце или в соседних ячейках заданное количество раз.</li>
+      <li><strong>Номер строки:</strong> наибольший/наименьший номер строки, сумма номеров, сумма чисел строки с наибольшим номером.</li>
+    </ul>
+    <div class="note">Решать можно двумя способами: <strong>формулами в электронной таблице</strong> (LibreOffice Calc / Excel) или <strong>программой на Python</strong>, предварительно сохранив таблицу в текстовый формат с разделителями. Ответ — одно целое число.</div>`;
+  app.appendChild(c1);
+
+  const c2=document.createElement('section');c2.className='card';
+  const h2=document.createElement('div');
+  h2.innerHTML=`<h2 class="card-title">Основные формулы электронных таблиц</h2>
+    <p>Почти все решения собираются из одного и того же небольшого набора функций. Ниже — рабочая шпаргалка (примеры для строки из шести чисел в столбцах A:F).</p>`;
+  c2.appendChild(h2);
+  renderBlocks(c2,[
+    {t:'table',head:['Формула','Что делает'],rows:[
+      ['=СЧЁТЕСЛИ($A1:$F1;A1)','сколько раз значение A1 встречается в строке (1 — уникально, 2 — пара, 3 — тройка)'],
+      ['=СУММ(G1:L1)','сумма счётчиков повторов по строке: 6 — все различны, 7 — одна пара, 8 — две пары или тройка'],
+      ['=СРЗНАЧ(A1:F1)','среднее арифметическое всех чисел строки'],
+      ['=МАКС(A1:F1) / =МИН(A1:F1)','наибольшее и наименьшее числа строки'],
+      ['=НАИМЕНЬШИЙ(A1:D1;2)','второе по возрастанию число (второй минимум)'],
+      ['=(МАКС(A1:F1)+МИН(A1:F1))/2','среднее арифметическое максимума и минимума'],
+      ['=(СУММ(A1:F1)-МАКС(A1:F1)-МИН(A1:F1))/4','среднее арифметическое остальных четырёх чисел'],
+      ['=СУММКВ(A1:E1)','сумма квадратов чисел строки'],
+      ['=ОСТАТ(МАКС(A1:G1);МИН(A1:G1))<>0','максимум не кратен минимуму'],
+      ['=ЕСЛИ(условие;1;0)','метка 1/0 — удобно суммировать в конце'],
+      ['=И(...) / =ИЛИ(...)','логическое «и» / «или» для нескольких условий'],
+      ['=СЧЁТЕСЛИ(A:A;A1)','сколько раз значение встречается во всём столбце'],
+      ['=СЧЁТЕСЛИ($A:$F;A1)','сколько раз значение встречается во всей таблице'],
+      ['=СТРОКА()','номер текущей строки — для задач на номер строки'],
+      ['=СУММ(AG:AG)','итоговый подсчёт помеченных строк по всему столбцу']
+    ]},
+    PLATE('ВСЕ ЧИСЛА РАЗЛИЧНЫ  ⇔  СУММА СЧЁТЧИКОВ = КОЛИЧЕСТВУ ЧИСЕЛ'),
+    PLATE('РОВНО ОДНА ПАРА  ⇔  СУММА СЧЁТЧИКОВ = n + 1','a'),
+    PLATE('ОДНА ТРОЙКА  ⇔  СУММА СЧЁТЧИКОВ = n + 4','v'),
+    NOTE('<strong>Абсолютные ссылки.</strong> Запись $A1:$F1 фиксирует столбцы, но оставляет номер строки относительным: при копировании вправо диапазон не «уезжает», а при копировании вниз автоматически переходит на следующую строку. Именно поэтому формулу =СЧЁТЕСЛИ($A1:$F1;A1) можно размножить сразу на весь блок G1:L…','info')
+  ]);
+  app.appendChild(c2);
+
+  const c3=document.createElement('section');c3.className='card';
+  const h3=document.createElement('div');
+  h3.innerHTML=`<h2 class="card-title">Приём: списки повторяющихся и неповторяющихся чисел</h2>
+    <p>Чтобы отдельно работать с повторяющимися и неповторяющимися числами, их «выписывают» в служебные столбцы: подходящее значение попадает в ячейку, неподходящее заменяется пустой строкой.</p>`;
+  c3.appendChild(h3);
+  renderBlocks(c3,[
+    P('Числа, которые встречаются ровно три раза:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=3;A1;"")'),
+    P('Числа, которые не повторяются:'),
+    EQ('=ЕСЛИ(СЧЁТЕСЛИ($A1:$G1;A1)=1;A1;"")'),
+    P('Дальше по этим столбцам считаются нужные величины: сумма повторяющихся, среднее неповторяющихся, количество заполненных ячеек.'),
+    EQ('=СРЗНАЧ(O1:U1)'),
+    EQ('=СЧЁТЕСЛИ(H1:N1;"")'),
+    NOTE('<strong>Важно:</strong> СРЗНАЧ и СУММ игнорируют пустые строки, поэтому такие «разреженные» столбцы удобно усреднять напрямую. А вот количество заполненных ячеек считают через СЧЁТЕСЛИ по условию "&gt;0" или через число пустых.')
+  ]);
+  app.appendChild(c3);
+
+  const c4=document.createElement('section');c4.className='card';
+  const h4=document.createElement('div');
+  h4.innerHTML=`<h2 class="card-title">Способ решения через Python: файл с разделителями</h2>
+    <p>Python не читает .xlsx напрямую простыми средствами, поэтому таблицу сначала сохраняют в <strong>текстовый формат с разделителями</strong>. Это ключевой шаг — от него зависит, как писать <code>split()</code>.</p>`;
+  c4.appendChild(h4);
+  renderBlocks(c4,[
+    {t:'table',head:['Формат','Как получить','Разделитель в коде'],rows:[
+      ['CSV (;)','LibreOffice Calc → Файл → Сохранить как → Текстовый CSV (.csv), в окне параметров выбрать разделитель «;»',"s.split(';')"],
+      ['CSV (,)','Excel → Сохранить как → CSV (разделитель — запятая)',"s.split(',')"],
+      ['TXT (табуляция)','Скопировать диапазон и вставить в «Блокнот», сохранить как 9.txt','s.split()'],
+      ['TXT (пробелы)','Сохранить как текст с пробелами между числами','s.split()']
+    ]},
+    NOTE('<strong>Совет:</strong> s.split() без аргументов режет по любым пробелам и табуляциям и сам убирает лишние — это самый надёжный вариант для .txt. Для CSV обязательно указывайте разделитель явно.','warn'),
+    P('Базовый шаблон: читаем все строки, превращаем их в списки чисел, считаем подходящие.'),
+    PY('shablon_csv.py',
+`# файл сохранён из LibreOffice Calc как CSV с разделителем ';'
+a = [list(map(int, s.split(';'))) for s in open('9.csv')]
+ответ = 0
+for числа in a:
+    if len(числа) == len(set(числа)):   # все числа различны
+        ответ += 1
+print(ответ)`),
+    PY('shablon_txt.py',
+`# файл сохранён как текст с пробелами/табуляцией
+count = 0
+for s in open('9.txt'):
+    m = [int(x) for x in s.split()]
+    if len(set(m)) == len(m):
+        count += 1
+print(count)`),
+    P('Повторы удобнее всего искать списками-фильтрами: сколько элементов встречается ровно k раз.'),
+    PY('povtory.py',
+`for s in open('9.txt'):
+    m = [int(x) for x in s.split()]
+    pov3 = [x for x in m if m.count(x) == 3]   # число, повторённое трижды
+    pov2 = [x for x in m if m.count(x) == 2]   # число, повторённое дважды
+    uniq = [x for x in m if m.count(x) == 1]   # неповторяющиеся
+    if len(pov3) == 3 and len(uniq) == 3:
+        # три одинаковых и три различных: сравниваем средние
+        if pov3[0] >= sum(uniq)/3:
+            print(m)`),
+    PLATE('len(set(m)) == len(m)  ⇔  все числа различны','v'),
+    PLATE('len(pov2) == 2  ⇔  ровно одна пара','a'),
+    PLATE('len(pov3) == 3  ⇔  ровно одна тройка','v'),
+    P('Сумма счётчиков повторов — быстрый признак структуры строки, тот же самый, что и в таблице:'),
+    PY('summa_schetchikov.py',
+`m = [int(x) for x in s.split()]
+k = sum(m.count(x) for x in m)
+# k == 6 -> все различны; k == 7 -> одна пара; k == 8 -> две пары или тройка`),
+    P('Если нужен <strong>номер строки</strong>, ведём счётчик или используем enumerate (нумерация строк в таблице начинается с 1):'),
+    PY('nomer_stroki.py',
+`best = 0
+for i, s in enumerate(open('9.txt'), start=1):
+    m = [int(x) for x in s.split()]
+    if len(set(m)) == len(m):
+        best = i          # запоминаем последний подошедший номер
+print(best)`),
+    P('Когда нужно сравнивать число с частотой по <strong>всему столбцу или всей таблице</strong>, частоты заранее складывают в словарь — иначе программа будет работать часами:'),
+    PY('chastoty.py',
+`from collections import Counter
+
+a = [list(map(int, s.split(';'))) for s in open('9.csv')]
+столбцы = [Counter(числа[i] for числа in a) for i in range(6)]
+всего = Counter(x for строка in a for x in строка)
+
+ответ = 0
+for числа in a:
+    хороших = sum(числа.count(x) == 1 and столбцы[i][x] >= 331
+                  for i, x in enumerate(числа))
+    if хороших == 1:
+        ответ += 1
+print(ответ)`),
+    NOTE('<strong>Производительность:</strong> вызов m.count(x) внутри двойного цикла по 30 000 строк — это миллионы операций. Словарь частот (Counter или обычный dict с .get) считается один раз и делает решение мгновенным.','info')
+  ]);
+  app.appendChild(c4);
+
+  THEORY_TASKS.forEach((t,i)=>{
+    const card=document.createElement('section');card.className='card';
+    const h=document.createElement('h2');h.className='card-title';h.textContent='Разбор примера '+(i+1)+' (задание №'+t.num+')';
+    card.appendChild(h);
+    const row=document.createElement('div');row.className='task-header';
+    const tag=document.createElement('span');tag.className='task-tag';tag.textContent=t.tag;row.appendChild(tag);
+    row.appendChild(makeFileBtn(t.num));
+    card.appendChild(row);
+    t.condition.forEach(b=>{const p=document.createElement('p');p.className='task-text';p.innerHTML=markRanges(b.v.replace(/\n/g,'<br>'));card.appendChild(p);});
+    const hs=document.createElement('h3');hs.textContent='Решение';card.appendChild(hs);
+    const body=document.createElement('div');renderBlocks(body,t.solution);card.appendChild(body);
+    const note=document.createElement('div');note.className='note note-success';note.innerHTML='<strong>Ответ: '+t.answer+'</strong>';
+    card.appendChild(note);card.appendChild(makeOriginalLink(t.num));
+    app.appendChild(card);
+  });
+
+  const cAlg=document.createElement('section');cAlg.className='card';
+  const hA=document.createElement('h2');hA.className='card-title';hA.textContent='Алгоритм решения';cAlg.appendChild(hA);
+  renderBlocks(cAlg,[
+    STEPS([
+      'Прочитай условие и выпиши, сколько чисел в строке и какие именно условия проверяются.',
+      'Выбери способ: формулы в таблице или Python. Для Python сразу сохрани файл в CSV с «;» или в TXT.',
+      'Проверь структуру строки: все различны / одна пара / одна тройка — через сумму счётчиков или списки-фильтры.',
+      'Добавь числовое условие: суммы, средние, минимум и максимум, квадраты, кратность.',
+      'Помечай подходящие строки единицей (в таблице — столбец с ЕСЛИ, в Python — счётчик).',
+      'Просуммируй метки: =СУММ(столбец) или print(count). Для задач на номер строки запоминай номер, а не количество.',
+      'Проверь ответ вторым способом — совпадение двух независимых решений почти гарантирует верность.'
+    ])
+  ]);
+  app.appendChild(cAlg);
+
+  const cErr=document.createElement('section');cErr.className='card';
+  const hE=document.createElement('h2');hE.className='card-title';hE.textContent='Типичные ошибки';cErr.appendChild(hE);
+  renderBlocks(cErr,[
+    ERRS([
+      'Забыли знак $ в диапазоне: при копировании вправо $A1:$F1 «уезжает» и считает не ту строку.',
+      'Скопировали формулу не до конца данных — часть строк не проверена, ответ занижен.',
+      'Перепутали «ровно два раза» и «не менее двух раз»: =СЧЁТЕСЛИ(...)=2 и &gt;=2 дают разные множества.',
+      'Считают среднее неповторяющихся, деля на общее количество чисел, а не на количество неповторяющихся.',
+      'В задачах на номер строки выводят количество строк вместо номера (или наоборот).',
+      'Нумерация строк: в таблице первая строка — 1, в Python enumerate по умолчанию даёт 0, нужен start=1.',
+      'Читают CSV через s.split() без разделителя — вся строка становится одним «числом» и программа падает.',
+      'Не учли, что при сравнении среднего максимума и минимума с остальными повторяющиеся крайние числа уже отсеиваются первым условием.',
+      'Считают частоты внутри двойного цикла без словаря — решение не успевает досчитать.'
+    ]),
+    NOTE('<strong>Совет:</strong> прежде чем считать всю таблицу, проверьте формулу или программу на первых 5–10 строках вручную. Это ловит почти все ошибки в индексах и разделителях.')
+  ]);
+  app.appendChild(cErr);
+}
+
+/* ================= карточка задания ================= */
+function createTaskElement(task,num,mode){
+  const el=document.createElement('article');el.className='task';
+  const header=document.createElement('div');header.className='task-header';
+  const badge=document.createElement('span');badge.className='task-num';badge.textContent='Задание '+num+' №'+task.num;
+  header.appendChild(badge);
+  const tag=document.createElement('span');tag.className='task-tag';tag.textContent=task.tag;header.appendChild(tag);
+  header.appendChild(makeFileBtn(task.num));
+  el.appendChild(header);
+
+  task.condition.forEach(b=>{const p=document.createElement('p');p.className='task-text';p.innerHTML=markRanges(b.v.replace(/\n/g,'<br>'));el.appendChild(p);});
+
+  const ig=document.createElement('div');ig.className='input-group';
+  const label=document.createElement('label');label.className='input-label';label.htmlFor='in-'+mode+'-'+task.id;
+  label.textContent='Ваш ответ:';ig.appendChild(label);
+  const input=document.createElement('input');
+  input.className='input';input.id='in-'+mode+'-'+task.id;input.type='text';
+  input.setAttribute('inputmode','numeric');input.setAttribute('autocomplete','off');
+  input.setAttribute('autocorrect','off');input.setAttribute('spellcheck','false');input.setAttribute('data-lpignore','true');
+  input.placeholder='Введите число';
+  input.addEventListener('input',e=>{
+    e.target.value=e.target.value.replace(/[^0-9]/g,'');
+    if(mode==='practice1'){
+      state.a1[task.id]=e.target.value;state.ok1[task.id]=false;
+      input.classList.remove('correct','wrong');
+      el.querySelector('.feedback').classList.remove('show');
+      el.querySelector('.solution').classList.remove('show');
+      const sb=el.querySelector('[data-sol]');if(sb)sb.textContent='Показать решение';
+      updateScore1();
+    }else{state.a2[task.id]=e.target.value;updateCounter2();}
+  });
+  if(mode==='practice1')input.addEventListener('keydown',e=>{if(e.key==='Enter')checkTask1(task.id);});
+  ig.appendChild(input);el.appendChild(ig);
+
+  const row=document.createElement('div');row.className='btn-row';
+  if(mode==='practice1'){
+    const check=document.createElement('button');check.className='btn btn-primary';check.textContent='Проверить';
+    check.addEventListener('click',()=>checkTask1(task.id));row.appendChild(check);
+    const sol=document.createElement('button');sol.className='btn btn-secondary';sol.setAttribute('data-sol','1');
+    sol.textContent='Показать решение';sol.addEventListener('click',()=>toggleSolution1(task.id));row.appendChild(sol);
+  }
+  el.appendChild(row);
+
+  const fb=document.createElement('div');fb.className='feedback';fb.id='fb-'+task.id;el.appendChild(fb);
+
+  const solution=document.createElement('div');solution.className='solution';solution.id='sol-'+task.id;
+  const st=document.createElement('div');st.className='solution-title';st.textContent='Решение:';solution.appendChild(st);
+  const body=document.createElement('div');renderBlocks(body,task.solution);solution.appendChild(body);
+  const ans=document.createElement('p');ans.style.cssText='margin-top:10px;font-weight:600;color:var(--text)';
+  ans.textContent='Ответ: '+task.answer;solution.appendChild(ans);
+  solution.appendChild(makeOriginalLink(task.num));
+  el.appendChild(solution);
+  return el;
+}
+
+/* ================= практика ================= */
+function renderPractice(mode){
+  const app=$('#app');app.innerHTML='';
+  const list=mode==='practice1'?TASKS.slice(0,10):TASKS.slice(10,20);
+  const head=document.createElement('div');head.className='section-head';
+  head.innerHTML='<div><h2 class="section-title">'+(mode==='practice1'?'⚡ Практика 1':'📝 Практика 2')+
+    '</h2><p class="section-desc">'+(mode==='practice1'
+      ?'10 заданий. После каждого можно сразу проверить ответ и посмотреть решение.'
+      :'10 заданий. Ответы вводите сразу, но проверка — одной кнопкой в конце.')+'</p></div>'+
+    '<span class="counter-chip" id="'+(mode==='practice1'?'p1-counter':'p2-counter')+'">'+
+    (mode==='practice1'?'Верно: 0 / 10':'Заполнено: 0 / 10')+'</span>';
+  app.appendChild(head);
+  list.forEach((t,i)=>app.appendChild(createTaskElement(t,i+1,mode)));
+  if(mode==='practice2'){
+    const btn=document.createElement('button');btn.className='btn btn-primary btn-block';btn.style.marginTop='8px';
+    btn.textContent='✓ Проверить все ответы';btn.addEventListener('click',checkAllPractice2);app.appendChild(btn);
+    const panel=document.createElement('div');panel.className='results-panel';panel.id='results-panel-2';app.appendChild(panel);
+    updateCounter2();
+  }else updateScore1();
+}
+function updateScore1(){
+  const chip=$('#p1-counter');if(!chip)return;
+  chip.textContent='Верно: '+TASKS.slice(0,10).filter(t=>state.ok1[t.id]).length+' / 10';
+}
+function updateCounter2(){
+  const chip=$('#p2-counter');if(!chip)return;
+  chip.textContent='Заполнено: '+TASKS.slice(10,20).filter(t=>(state.a2[t.id]||'').trim()).length+' / 10';
+}
+function checkTask1(id){
+  const task=TASKS.find(t=>t.id===id);if(!task)return;
+  const input=$('#in-practice1-'+id),fb=$('#fb-'+id);if(!input||!fb)return;
+  const v=(state.a1[id]||'').trim();
+  if(!v){fb.className='feedback show error';fb.textContent='Введите ответ перед проверкой.';input.classList.add('wrong');state.ok1[id]=false;updateScore1();return;}
+  if(v===task.answer){
+    fb.className='feedback show success';fb.textContent='✓ Верно! Отличная работа.';
+    input.classList.remove('wrong');input.classList.add('correct');state.ok1[id]=true;
+  }else{
+    fb.className='feedback show error';fb.textContent='✗ Неверно. Правильный ответ: '+task.answer+'. Посмотрите решение.';
+    input.classList.remove('correct');input.classList.add('wrong');state.ok1[id]=false;
+  }
+  updateScore1();
+}
+function toggleSolution1(id){
+  state.s1[id]=!state.s1[id];
+  const sol=$('#sol-'+id),input=$('#in-practice1-'+id);
+  const btn=input?input.closest('.task').querySelector('[data-sol]'):null;
+  if(sol)sol.classList.toggle('show',state.s1[id]);
+  if(btn)btn.textContent=state.s1[id]?'Скрыть решение':'Показать решение';
+}
+function checkAllPractice2(){
+  const list=TASKS.slice(10,20);let ok=0;
+  const res=list.map((t,i)=>{const v=(state.a2[t.id]||'').trim();const good=v===t.answer;if(good)ok++;return{i:i+1,t,v:v||'—',good};});
+  const panel=$('#results-panel-2');if(!panel)return;
+  panel.innerHTML='';panel.classList.add('show');
+  const score=document.createElement('div');score.className='results-score';
+  score.innerHTML='<div class="results-score-num">'+ok+' / 10</div><div class="results-score-label">правильных ответов</div>';
+  panel.appendChild(score);
+  const bar=document.createElement('div');bar.className='progress-bar';
+  bar.innerHTML='<div class="progress-fill" style="width:'+(ok*10)+'%"></div>';panel.appendChild(bar);
+  res.forEach(x=>{
+    const item=document.createElement('div');item.className='result-item '+(x.good?'correct':'wrong');
+    item.innerHTML='<div class="result-item-head"><span class="result-item-num">Задание '+x.i+' №'+x.t.num+
+      '</span><span class="result-item-status '+(x.good?'correct':'wrong')+'">'+(x.good?'Верно':'Неверно')+'</span></div>'+
+      '<div class="result-item-answers"><strong>Ваш ответ:</strong> '+esc(x.v)+' · <strong>Правильный:</strong> '+esc(x.t.answer)+'</div>';
+    if(!x.good){
+      const sol=document.createElement('div');sol.className='result-item-solution';
+      renderBlocks(sol,x.t.solution);
+      const a=document.createElement('p');a.style.cssText='margin-top:8px;font-weight:600;color:var(--text)';
+      a.textContent='Ответ: '+x.t.answer;sol.appendChild(a);sol.appendChild(makeOriginalLink(x.t.num));
+      item.appendChild(sol);
+    }
+    panel.appendChild(item);
+  });
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ================= вкладки ================= */
+function switchTab(name){
+  state.tab=name;
+  document.querySelectorAll('.tab').forEach(t=>{
+    const on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');
+  });
+  if(name==='theory')renderTheory();else renderPractice(name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+renderTheory();
+</script>
+</body>
+</html>
+<!--
+  СЛУЖЕБНЫЕ ПОМЕТКИ (для владельца сайта, ученикам не показываются):
+  1. Условия и решения всех 22 заданий варианта №21470208 переписаны дословно по оригиналу
+     (inf-ege.sdamgia.ru/test?id=21470208), включая авторские подписи решений, примечания
+     о формате файла и все формулы с диапазонами. Формулы вынесены в отдельные блоки .eq
+     с подсветкой функций и диапазонов; диапазоны в тексте подсвечиваются автоматически.
+  2. Разбивка: теория — задания 1 (№73835) и 2 (№61389); Практика 1 — задания 3–12;
+     Практика 2 — задания 13–22. В задании №68242 иллюстрация не вставляется (как в оригинале).
+  3. Весь Python оформлен с корректными отступами в «пайтоновских» окнах с кнопкой «Копировать»;
+     PascalABC.NET — в отдельных окнах с своей подсветкой.
+  4. Ссылки на таблицы: в экспортированном варианте прямые адреса get_file не публикуются,
+     поэтому кнопка «Задание 9 — файл таблицы» ведёт на страницу задания Решу ЕГЭ, где файл скачивается.
+     Чтобы подставить прямые ссылки, заполните объект FILE_LINKS в начале скрипта:
+     FILE_LINKS[57416] = 'https://inf-ege.sdamgia.ru/get_file?id=NNNNN'; и т. д.
+  5. В теории добавлены: шпаргалка основных формул, признак структуры строки по сумме счётчиков,
+     приём со списками повторяющихся/неповторяющихся и полный разбор способа решения на Python
+     с сохранением файла в формате с разделителями (CSV ';' / CSV ',' / TXT табуляция),
+     шаблоны чтения, подсчёта, повторов, номера строки и ускорения через словари частот.
+  6. Ключ варианта: 4175, 6724, 607, 2241, 1878, 3094, 36, 1986, 1770, 613, 1074, 24959,
+     2640, 2354, 12, 250, 3807, 456, 1891670, 448, 1509, 2.
+-->
