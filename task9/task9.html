@@ -213,11 +213,31 @@ code{font-family:inherit;font-size:inherit;font-weight:700;color:var(--text);bac
 </div>
 
 <script>
-/* ================= ссылки на файлы таблиц =================
-   Прямые адреса get_file в экспортированном варианте не публикуются,
-   поэтому кнопка ведёт на страницу задания, где файл «Задание 9» скачивается.
-   Чтобы поставить прямую ссылку — впишите её в FILE_LINKS по номеру задания. */
-const FILE_LINKS = {};
+/* ================= прямые ссылки на файлы заданий ================= */
+const FILE_LINKS = {
+  73835:'https://inf-ege.sdamgia.ru/get_file?id=225774',
+  61389:'https://inf-ege.sdamgia.ru/get_file?id=225818',
+  57416:'https://inf-ege.sdamgia.ru/get_file?id=225755',
+  47213:'https://inf-ege.sdamgia.ru/get_file?id=225749',
+  40984:'https://inf-ege.sdamgia.ru/get_file?id=225808',
+  46967:'https://inf-ege.sdamgia.ru/get_file?id=225748',
+  59687:'https://inf-ege.sdamgia.ru/get_file?id=225759',
+  68242:'https://inf-ege.sdamgia.ru/get_file?id=225768',
+  56537:'https://inf-ege.sdamgia.ru/get_file?id=225812',
+  59834:'https://inf-ege.sdamgia.ru/get_file?id=225817',
+  38943:'https://inf-ege.sdamgia.ru/get_file?id=225710',
+  81475:'https://inf-ege.sdamgia.ru/get_file?id=225781',
+  45243:'https://inf-ege.sdamgia.ru/get_file?id=225747',
+  89746:'https://inf-ege.sdamgia.ru/get_file?id=266464',
+  69914:'https://inf-ege.sdamgia.ru/get_file?id=225771',
+  55626:'https://inf-ege.sdamgia.ru/get_file?id=225811',
+  76224:'https://inf-ege.sdamgia.ru/get_file?id=225825',
+  48457:'https://inf-ege.sdamgia.ru/get_file?id=225809',
+  89192:'https://inf-ege.sdamgia.ru/get_file?id=255989',
+  85685:'https://inf-ege.sdamgia.ru/get_file?id=241391',
+  84671:'https://inf-ege.sdamgia.ru/get_file?id=236835',
+  39238:'https://inf-ege.sdamgia.ru/get_file?id=225805'
+};
 const fileUrl = num => FILE_LINKS[num] || ('https://inf-ege.sdamgia.ru/problem?id=' + num);
 
 /* ================= хелперы блоков ================= */
@@ -292,13 +312,13 @@ function makeCodeWindow(code,lang,filename){
   copy.type='button';copy.className='copy-btn';copy.textContent='Копировать';
   copy.addEventListener('click',()=>{
     const done=()=>{copy.textContent='Скопировано ✓';copy.classList.add('done');setTimeout(()=>{copy.textContent='Копировать';copy.classList.remove('done');},1600);};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>fallback());}
-    else fallback();
-    function fallback(){
+    const fallback=()=>{
       const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';
       document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}
       document.body.removeChild(ta);
-    }
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(fallback);}
+    else fallback();
   });
   head.appendChild(copy);
   const pre=document.createElement('pre');pre.className='code-window-body';pre.innerHTML=highlightCode(code,lang);
@@ -344,10 +364,10 @@ function makeOriginalLink(num){
   const a=document.createElement('a');a.className='solution-link';a.target='_blank';a.rel='noopener';
   a.href='https://inf-ege.sdamgia.ru/problem?id='+num;a.textContent='Оригинал задания ↗';return a;
 }
-function makeFileBtn(num,label){
+function makeFileBtn(num){
   const a=document.createElement('a');a.className='file-btn';a.target='_blank';a.rel='noopener';
-  a.href=fileUrl(num);a.title='Файл электронной таблицы к заданию №'+num;
-  a.innerHTML='📊 '+(label||'Задание 9 — файл таблицы');return a;
+  a.href=fileUrl(num);a.title='Скачать файл электронной таблицы к заданию №'+num;
+  a.innerHTML='📊 Задание 9 — файл таблицы';return a;
 }
 
 /* ================= ТЕОРИЯ: два разобранных задания ================= */
@@ -1367,7 +1387,7 @@ function renderTheory(){
       <li><strong>Соседи и столбцы:</strong> число встречается в столбце или в соседних ячейках заданное количество раз.</li>
       <li><strong>Номер строки:</strong> наибольший/наименьший номер строки, сумма номеров, сумма чисел строки с наибольшим номером.</li>
     </ul>
-    <div class="note">Решать можно двумя способами: <strong>формулами в электронной таблице</strong> (LibreOffice Calc / Excel) или <strong>программой на Python</strong>, предварительно сохранив таблицу в текстовый формат с разделителями. Ответ — одно целое число.</div>`;
+    <div class="note">Решать можно двумя способами: <strong>формулами в электронной таблице</strong> (LibreOffice Calc / Excel) или <strong>программой на Python</strong>, предварительно сохранив таблицу в текстовый формат с разделителями. Ответ — одно целое число. Файл таблицы к каждому заданию скачивается по кнопке в его заголовке.</div>`;
   app.appendChild(c1);
 
   const c2=document.createElement('section');c2.className='card';
@@ -1690,22 +1710,19 @@ renderTheory();
 </html>
 <!--
   СЛУЖЕБНЫЕ ПОМЕТКИ (для владельца сайта, ученикам не показываются):
-  1. Условия и решения всех 22 заданий варианта №21470208 переписаны дословно по оригиналу
-     (inf-ege.sdamgia.ru/test?id=21470208), включая авторские подписи решений, примечания
-     о формате файла и все формулы с диапазонами. Формулы вынесены в отдельные блоки .eq
-     с подсветкой функций и диапазонов; диапазоны в тексте подсвечиваются автоматически.
+  1. Кнопка «Задание 9 — файл таблицы» в заголовке каждого задания теперь ведёт по прямой ссылке
+     get_file на файл варианта №21470208. Соответствие (номер задания в варианте → № задачи → id файла):
+     1→73835→225774, 2→61389→225818, 3→57416→225755, 4→47213→225749, 5→40984→225808,
+     6→46967→225748, 7→59687→225759, 8→68242→225768, 9→56537→225812, 10→59834→225817,
+     11→38943→225710, 12→81475→225781, 13→45243→225747, 14→89746→266464, 15→69914→225771,
+     16→55626→225811, 17→76224→225825, 18→48457→225809, 19→89192→255989, 20→85685→241391,
+     21→84671→236835, 22→39238→225805.
+     Все адреса собраны в объекте FILE_LINKS в начале скрипта — правятся в одном месте.
   2. Разбивка: теория — задания 1 (№73835) и 2 (№61389); Практика 1 — задания 3–12;
      Практика 2 — задания 13–22. В задании №68242 иллюстрация не вставляется (как в оригинале).
-  3. Весь Python оформлен с корректными отступами в «пайтоновских» окнах с кнопкой «Копировать»;
-     PascalABC.NET — в отдельных окнах с своей подсветкой.
-  4. Ссылки на таблицы: в экспортированном варианте прямые адреса get_file не публикуются,
-     поэтому кнопка «Задание 9 — файл таблицы» ведёт на страницу задания Решу ЕГЭ, где файл скачивается.
-     Чтобы подставить прямые ссылки, заполните объект FILE_LINKS в начале скрипта:
-     FILE_LINKS[57416] = 'https://inf-ege.sdamgia.ru/get_file?id=NNNNN'; и т. д.
-  5. В теории добавлены: шпаргалка основных формул, признак структуры строки по сумме счётчиков,
-     приём со списками повторяющихся/неповторяющихся и полный разбор способа решения на Python
-     с сохранением файла в формате с разделителями (CSV ';' / CSV ',' / TXT табуляция),
-     шаблоны чтения, подсчёта, повторов, номера строки и ускорения через словари частот.
-  6. Ключ варианта: 4175, 6724, 607, 2241, 1878, 3094, 36, 1986, 1770, 613, 1074, 24959,
+  3. Условия и решения переписаны дословно, включая авторские подписи решений, примечания
+     о формате файла и все формулы с диапазонами. Python — с корректными отступами в код-окнах
+     с кнопкой «Копировать»; PascalABC.NET — в отдельных окнах со своей подсветкой.
+  4. Ключ варианта: 4175, 6724, 607, 2241, 1878, 3094, 36, 1986, 1770, 613, 1074, 24959,
      2640, 2354, 12, 250, 3807, 456, 1891670, 448, 1509, 2.
 -->
